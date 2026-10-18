@@ -36,7 +36,7 @@ Asked "When was Julius Caesar born?", the agent reads all four of Wikidata's sta
 - [Errors and edge cases](Errors-and-Edge-Cases): exit codes, refused dates, rate limits, known limits.
 - [Recipes](Recipes): an old English letter's date, a reign's length, a quote, an AI-written bibliography, a Wikipedia sentence, a Chinese era date, `hw.py` from a script.
 - [FAQ](FAQ): memory, keys, paid databases, privacy, ranges, "proleptic", how it stays current.
-- [Versions and upgrading](Versions-and-Upgrading): what changed on main, and the known doc errors.
+- [Versions and upgrading](Versions-and-Upgrading): what changed on main, and the doc errors this wiki found.
 - [Development](Development): layout, checks, fixtures, evals, releases.
 
 Elsewhere: the [README](https://github.com/m4bwav/historywright#readme), the [CHANGELOG](https://github.com/m4bwav/historywright/blob/main/CHANGELOG.md) and the [issues](https://github.com/m4bwav/historywright/issues). Version 0.1.0 is not released yet; this wiki describes main at 29bc397 (2026-10-18).
