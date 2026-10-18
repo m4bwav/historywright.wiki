@@ -1,0 +1,1 @@
+This wiki describes historywright 0.1.0 (not yet released; main at 29bc397) and was last updated on 2026-10-18. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/historywright/issues).
