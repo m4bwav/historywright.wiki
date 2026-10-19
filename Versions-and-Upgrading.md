@@ -13,6 +13,9 @@ After 0.1.0, all on 2026-10-18 (see the [CHANGELOG](https://github.com/m4bwav/hi
 - A `.historywright/` folder in the working directory holds that project's own cache, fetch log and pages; keys, the calendar table and the pace file stay in `~/.historywright`. `doctor` reports `home_from` and warns when it runs from inside the skill folder.
 - `cal date` reads Kalends, Nones and Ides (`Ides of March 44 BC`, `a.d. III Id. Mar. 44 BC`), Hijri month names (`15 Ramadan 1445 AH`, and `Ramadan 1445` as that month's own days), labels AH dates in AH, and turns `c.` or `circa` into EDTF `~`. In 0.1.0 these are refused or noted, as the pages show.
 - `src wayback` no longer lists the same capture several times (`collapse=digest`).
+- `verify quote` and `verify sources` read PDFs: `pdftotext` when it is installed, else a built-in reader. A PDF with no readable text (a scan) answers `found: null` instead of reporting the quote missing. In 0.1.0 a PDF is read as a web page and a real quote comes back `found: false`. `doctor` reports `pdftotext`.
+- `place search "<name>" --source ohm [--year N]` asks OpenHistoricalMap for dated borders and places (`Kingdom of Prussia --year 1800`, `Roman Republic --year -44`); a negative year is BC.
+- The source registry lists Seshat as CC BY-SA 4.0 (its current terms allow commercial use), so a commercial pack may use Seshat data with attribution and share-alike.
 
 ## Main before the first release
 
