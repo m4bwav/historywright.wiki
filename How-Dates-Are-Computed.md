@@ -1,4 +1,4 @@
-The hub never does date arithmetic in its head: reign lengths, ages, BCE crossings, Old Style dates and era names all go through `hw.py cal`. This page states the rules it follows, each with the output of 0.1.0 (commit 6d06bb0).
+The hub never does date arithmetic in its head: reign lengths, ages, BCE crossings, Old Style dates and era names all go through `hw.py cal`. This page states the rules it follows, each with the output of 0.2.0 (commit f890f1c).
 
 ## The rules
 
@@ -267,11 +267,18 @@ python hw.py cal date "AH 1300"
  "ok": true,
  "input": "AH 1300",
  "read_as": {
-  "astronomical_year": 1882,
-  "month": null,
-  "day": null,
-  "calendar": "gregorian",
-  "label": "1882"
+  "calendar": "islamic (tabular)",
+  "ah_year": 1300,
+  "ah_month": null,
+  "ah_day": null,
+  "label": "AH 1300",
+  "western_start": {
+   "astronomical_year": 1882,
+   "month": null,
+   "day": null,
+   "calendar": "gregorian",
+   "label": "1882"
+  }
  },
  "precision": "year",
  "jdn": [
@@ -307,7 +314,9 @@ python hw.py cal date "AH 1300"
 }
 ```
 
-`read_as` still shows the Western year in which AH 1300 begins; `jdn` and `edtf` give the year's real extent.
+`read_as` labels the date in AH and gives the Western year it begins in under `western_start` (0.1.0 showed only that Western year, as `"label": "1882"`); `jdn` and `edtf` give the year's real extent.
+
+Since 0.2.0 `cal date` also reads Roman day counts (`Ides of March 44 BC`, `a.d. III Id. Mar. 44 BC`) with Roman inclusive counting, Hijri month names (`1 Muharram 1 AH`, and `Ramadan 1445` as that month's own days), and `c.` or `circa` as an approximate date, EDTF `~`. Their output and what is still refused are on [Errors and edge cases](Errors-and-Edge-Cases#dates).
 
 ## A single day
 

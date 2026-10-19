@@ -25,7 +25,7 @@ python scripts/budget.py
 ```
 
 - `check_skills.py`: the plugin manifest, each skill's frontmatter, a description of at most 700 characters and a body of at most 200 lines, relative links in every markdown file, LF line endings, the evergreen companion files and `hw.py lint`. It fails on any key-like string of 40 or more characters outside `tests/fixtures/`, on a home-folder path, and on an AI credit line. It skips `evals/cases/results/`, which holds local eval output and is git-ignored.
-- `test_hw.py`: 34 tests at 0.1.0 (38 on main), offline. HTTP answers come from `tests/fixtures/http/index.json` through `HW_FIXTURES`, and the home folder is a temporary one.
+- `test_hw.py`: 46 tests at 0.2.0 (34 at 0.1.0), offline. HTTP answers come from `tests/fixtures/http/index.json` through `HW_FIXTURES`, and the home folder is a temporary one.
 - `budget.py`: install size, era outline size and the description tokens every session pays, each with a green, yellow or red band.
 
 ## Recording fixtures
@@ -44,11 +44,11 @@ HW_RECORD=tests/fixtures/new python skills/historywright/scripts/hw.py wd claims
 `evals/evals.json` holds 19 cases: 5 trigger cases, 3 decoys, 8 outcome cases graded on the answer, and 3 action cases graded on the commands in the trace. They run with the evergreen plugin: `claude plugin eval` for triggers and decoys, `evergreen.py worth --ab` for the with-and-without comparison. Two lessons from the first runs are in LEARNINGS.md:
 
 - L-005: a research skill's comparison must grant the research tools to both arms. The value cases list `Bash`, `PowerShell`, `WebFetch`, `WebSearch` and `Edit`; without them the run measures the permission prompt.
-- The eval runs share the user's real `~/.historywright/cache` unless `HW_HOME` is moved. Empty it before an action case, or an earlier run's cache entry ends the research at Step 0.
+- Up to 0.1.0 the eval runs shared the user's real `~/.historywright/cache` unless `HW_HOME` was moved, so an earlier run's cache entry could end the research at Step 0. Since 0.2.0 a `.historywright` folder in the working directory is the home folder, and the three action cases run in a folder that has one (`evals/fixtures/project-home`).
 
 ## Releases
 
-Nothing is released yet: `.claude-plugin/plugin.json` says 0.1.0 and there is no tag. When a packaged file changes, the version in `plugin.json` and the release notes in CHANGELOG.md move together. Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml`, which:
+Two releases so far, 0.1.0 and 0.2.0, both on 2026-10-18 ([Versions and upgrading](Versions-and-Upgrading)). When a packaged file changes, the version in `plugin.json` and the release notes in CHANGELOG.md move together. Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml`, which:
 
 1. fails unless the tag matches the version in `plugin.json`;
 2. runs `check_skills.py` and `budget.py`;

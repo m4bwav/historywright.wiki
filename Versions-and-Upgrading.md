@@ -2,20 +2,27 @@
 
 | Version | Date | Commit | Get it |
 |---|---|---|---|
+| 0.2.0 | 2026-10-18 | f890f1c | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.2.0): `historywright-0.2.0.zip`, same contents |
 | 0.1.0 | 2026-10-18 | 6d06bb0 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.1.0): `historywright-0.1.0.zip` holds `skills/`, the README, LICENSE and SECURITY.md |
 
-The pages of this wiki were run against 0.1.0. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
+The pages of this wiki were run against 0.2.0. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
 
 ## On main, not yet released
 
-After 0.1.0, all on 2026-10-18 (see the [CHANGELOG](https://github.com/m4bwav/historywright/blob/main/CHANGELOG.md)):
+Nothing yet: main is at 0.2.0.
 
-- A `.historywright/` folder in the working directory holds that project's own cache, fetch log and pages; keys, the calendar table and the pace file stay in `~/.historywright`. `doctor` reports `home_from` and warns when it runs from inside the skill folder.
-- `cal date` reads Kalends, Nones and Ides (`Ides of March 44 BC`, `a.d. III Id. Mar. 44 BC`), Hijri month names (`15 Ramadan 1445 AH`, and `Ramadan 1445` as that month's own days), labels AH dates in AH, and turns `c.` or `circa` into EDTF `~`. In 0.1.0 these are refused or noted, as the pages show.
+## 0.2.0
+
+All on 2026-10-18 (see the [CHANGELOG](https://github.com/m4bwav/historywright/blob/main/CHANGELOG.md), C-20261018-5 to C-20261018-10):
+
+- A `.historywright/` folder in the working directory holds that project's own cache, fetch log and pages; keys, the calendar table and the pace file stay in `~/.historywright`. `doctor` reports `home_from` and `config`, and warns when it runs from inside the skill folder (`cwd_in_skill_folder`).
+- `cal date` reads Kalends, Nones and Ides (`Ides of March 44 BC`, `a.d. III Id. Mar. 44 BC`), Hijri month names (`15 Ramadan 1445 AH`, and `Ramadan 1445` as that month's own days), labels AH dates in AH, and turns `c.` or `circa` into EDTF `~`. 0.1.0 refused the first two and only noted `c.`.
 - `src wayback` no longer lists the same capture several times (`collapse=digest`).
-- `verify quote` and `verify sources` read PDFs: `pdftotext` when it is installed, else a built-in reader. A PDF with no readable text (a scan) answers `found: null` instead of reporting the quote missing. In 0.1.0 a PDF is read as a web page and a real quote comes back `found: false`. `doctor` reports `pdftotext`.
+- `verify quote` and `verify sources` read PDFs: `pdftotext` when it is installed, else a built-in reader. A PDF with no readable text (a scan) answers `found: null` instead of reporting the quote missing. In 0.1.0 a PDF was read as a web page and a real quote came back `found: false`. `doctor` reports `pdftotext`.
 - `place search "<name>" --source ohm [--year N]` asks OpenHistoricalMap for dated borders and places (`Kingdom of Prussia --year 1800`, `Roman Republic --year -44`); a negative year is BC.
 - The source registry lists Seshat as CC BY-SA 4.0 (its current terms allow commercial use), so a commercial pack may use Seshat data with attribution and share-alike.
+- `doi` says "only the year differs" when the title and author match but the year does not. It asks for the year printed on the work instead of calling the reference blended ([How claims are checked](How-Claims-Are-Checked#references)).
+- The era outline's South Asia entry covers 185 BCE to 320 CE, the kingdoms between the Maurya and the Gupta. It warns that inscription eras such as the Azes era have disputed start years.
 
 ## Main before the first release
 
@@ -36,7 +43,21 @@ All dates 2026, all on main.
 - Claude Code plugin: update the marketplace and the plugin from Claude Code's plugin menu.
 - Plain skills: `git pull` in the clone; the linked folders follow. From the release zip: unzip the new one over the old folders.
 
-The home folder (`~/.historywright`: config, cache, fetch log, pages, the DILA table) is kept across upgrades, and nothing in it changed format since the first commit.
+The home folder (`~/.historywright`: config, cache, fetch log, pages, the DILA table) is kept across upgrades, and nothing in it changed format since the first commit. From 0.2.0, a `.historywright` folder in the working directory is used in place of `~/.historywright` when it exists ([Getting started](Getting-Started#first-run)).
+
+## From 0.1.0 to 0.2.0
+
+These answers differ; the rest are the same (the wiki's runs of both versions on 2026-10-18 differ only here, apart from the version number):
+
+| Input | At 0.1.0 | At 0.2.0 |
+|---|---|---|
+| `cal date "Ides of March 44 BC"` | refused, with the day to give instead | 15 March 44 BC |
+| `cal date "1 Muharram 1 AH"` | refused, with the form to use | 16 July AD 622 (Julian) |
+| `cal date "AH 1300"` | `read_as` label `1882` | `read_as` label `AH 1300`, with 1882 under `western_start` |
+| `cal date "c. 100 BC"` | EDTF `-0099`, "ignored words: c." in `notes` | EDTF `-0099~`, `"qualifier": "circa"` |
+| `src wayback microsoft.com --limit 3` | one capture three times | three different captures |
+| `doctor` | | adds `home_from`, `config`, `pdftotext` and `cwd_in_skill_folder` |
+| `lint` | `place` 3, `link-out` 54 | `place` 4 (OpenHistoricalMap), `link-out` 53 |
 
 ## From 954d6aa to 29bc397
 
@@ -55,7 +76,7 @@ The new behaviour is on [How dates are computed](How-Dates-Are-Computed#roman-an
 
 ## Doc errors fixed on 2026-10-18
 
-Found while writing this wiki and fixed in b3b4193 (docs only; the examples on these pages were first run at 29bc397, then again at 0.1.0):
+Found while writing this wiki and fixed in b3b4193 (docs only; the examples on these pages were first run at 29bc397, then again at 0.1.0 and 0.2.0):
 
 1. The README, `plugin.json` and the `historywright-sources` skill said the registry holds "about 60 sources"; it holds 85 (`hw.py lint`).
 2. The README presented a table of four lines as what `hw.py wd claims Q1048 --prop P569` prints; the command prints JSON ([Commands](Commands#wikidata)), and the README now calls the lines a summary.

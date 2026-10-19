@@ -1,4 +1,4 @@
-Every error and odd answer a run of 0.1.0 (commit 6d06bb0) showed on 2026-10-18, with its exact output.
+Every error and odd answer a run of 0.2.0 (commit f890f1c) showed on 2026-10-18, with its exact output.
 
 ## Exit codes
 
@@ -36,7 +36,7 @@ python hw.py cal date "0 AD"
 }
 ```
 
-Roman day counts are refused rather than guessed (before 2026-10-18 this input failed with "cannot read a year"):
+Roman day counts are read since 0.2.0, with Roman inclusive counting. In 0.1.0 this input was refused with a request for the day of the month, and before 2026-10-18 it failed with "cannot read a year":
 
 ```sh
 python hw.py cal date "Ides of March 44 BC"
@@ -44,12 +44,58 @@ python hw.py cal date "Ides of March 44 BC"
 
 ```text
 {
- "ok": false,
- "error": "cannot read 'Ides of March 44 BC': Roman day counts (Kalends, Nones, Ides) are not read; give the day of the month (the Ides of March are 15 March: '15 March 44 BC')"
+ "ok": true,
+ "input": "Ides of March 44 BC",
+ "read_as": {
+  "astronomical_year": -43,
+  "month": 3,
+  "day": 15,
+  "calendar": "julian",
+  "label": "15 March 44 BC"
+ },
+ "precision": "day",
+ "jdn": [
+  1705426,
+  1705426
+ ],
+ "edtf": "-0043-03-15",
+ "day": {
+  "jdn": 1705426,
+  "weekday": "Wednesday",
+  "julian": {
+   "iso": "-0043-03-15",
+   "label": "15 March 44 BC",
+   "auc": 710
+  },
+  "gregorian": {
+   "iso": "-0043-03-13",
+   "label": "13 March 44 BC"
+  },
+  "notes": [
+   "Gregorian reading before 15 October 1582 is proleptic"
+  ]
+ },
+ "notes": [
+  "Roman day count read as 15 March (Ides of March = 15 March, counted inclusively)"
+ ]
 }
 ```
 
-Islamic month names are not read. Before 2026-10-18 this input came back as the year AD 1 (labelled "1 AD 1") with no warning:
+A Roman day count without its month is still refused, with the forms to use:
+
+```sh
+python hw.py cal date "Kalends 44 BC"
+```
+
+<!-- outputs: skip (run from main at f890f1c on 2026-10-18 for this page; not in the verifier program) -->
+```text
+{
+ "ok": false,
+ "error": "cannot read 'Kalends 44 BC': write a Roman day count as 'Ides of March 44 BC', 'pridie Kalendas Apriles 44 BC' or 'a.d. III Id. Mar. 44 BC'"
+}
+```
+
+Hijri month names are read since 0.2.0, on the tabular calendar. 0.1.0 refused them, and before 2026-10-18 this input came back as the year AD 1 (labelled "1 AD 1") with no warning:
 
 ```sh
 python hw.py cal date "1 Muharram 1 AH"
@@ -57,12 +103,69 @@ python hw.py cal date "1 Muharram 1 AH"
 
 ```text
 {
- "ok": false,
- "error": "cannot read '1 Muharram 1 AH': AUC and AH dates are a year ('AUC 709', '709 AUC', 'AH 1300') or a tabular year-month-day ('AH 1300-09-01'); month names of those calendars are not read"
+ "ok": true,
+ "input": "1 Muharram 1 AH",
+ "read_as": {
+  "calendar": "islamic (tabular)",
+  "ah_year": 1,
+  "ah_month": 1,
+  "ah_day": 1,
+  "label": "1 Muharram AH 1",
+  "western_start": {
+   "astronomical_year": 622,
+   "month": 7,
+   "day": 16,
+   "calendar": "julian",
+   "label": "16 July AD 622"
+  }
+ },
+ "precision": "day",
+ "jdn": [
+  1948440,
+  1948440
+ ],
+ "edtf": "0622-07-16",
+ "day": {
+  "jdn": 1948440,
+  "weekday": "Friday",
+  "julian": {
+   "iso": "0622-07-16",
+   "label": "16 July AD 622",
+   "auc": 1375
+  },
+  "gregorian": {
+   "iso": "0622-07-19",
+   "label": "19 July AD 622"
+  },
+  "islamic_tabular": {
+   "ah": "1-01-01",
+   "note": "tabular; observed dates can differ by a day or two"
+  },
+  "notes": [
+   "Gregorian reading before 15 October 1582 is proleptic"
+  ]
+ },
+ "notes": [
+  "tabular Islamic calendar (civil epoch); observed dates can differ by a day or two"
+ ]
 }
 ```
 
-Words the parser does not use are listed in `notes`, so a reading can be checked. "c." (circa) is one of them: `cal date` gives the year, not an approximate date. Write EDTF's `~` yourself (`-0099~`) when the date is approximate.
+A day a Hijri month cannot have is refused:
+
+```sh
+python hw.py cal date "45 Ramadan 1445"
+```
+
+<!-- outputs: skip (run from main at f890f1c on 2026-10-18 for this page; not in the verifier program) -->
+```text
+{
+ "ok": false,
+ "error": "cannot read '45 Ramadan 1445': a Hijri month has 29 or 30 days"
+}
+```
+
+`c.`, `ca.`, `circa` and `about` mark a date as approximate since 0.2.0: the EDTF gets `~` and the output a `qualifier`. In 0.1.0 "c." was only listed in `notes` as an ignored word, and the EDTF had no `~`.
 
 ```sh
 python hw.py cal date "c. 100 BC"
@@ -80,20 +183,26 @@ The output begins:
   "label": "100 BC"
  },
  "precision": "year",
+ "jdn": [
+  1684899,
+  1685263
+ ],
+ "edtf": "-0099~",
 ```
 
-and ends with the note:
+and ends with:
 
 ```text
+ "qualifier": "circa",
  "notes": [
-  "ignored words: c. (check the reading)"
+  "written as approximate (circa): EDTF gets ~"
  ]
 ```
 
 Two more:
 
-- Before 2026-10-18, `"709 AUC"` and `"1300 AH"` (the year first) were read as AD 709 and AD 1300 with no warning, and `"AH 1300"` gave the days of 1882 instead of those of AH 1300. Both are fixed on main ([How dates are computed](How-Dates-Are-Computed#roman-and-islamic-years)).
-- `read_as` for an AH year shows the Western year it begins in (`"label": "1882"` for AH 1300). Read `jdn` and `edtf` for the year's real extent.
+- Before 2026-10-18, `"709 AUC"` and `"1300 AH"` (the year first) were read as AD 709 and AD 1300 with no warning, and `"AH 1300"` gave the days of 1882 instead of those of AH 1300. Both were fixed before 0.1.0 ([How dates are computed](How-Dates-Are-Computed#roman-and-islamic-years)).
+- In 0.1.0, `read_as` for an AH year showed only the Western year it begins in (`"label": "1882"` for AH 1300). Since 0.2.0 it reads `"label": "AH 1300"`, with that Western year under `western_start`. `jdn` and `edtf` give the year's real extent.
 
 ## Not a QID
 
@@ -118,7 +227,7 @@ python hw.py wd claims Caesar
 
 ## Duplicate Wayback captures
 
-The Wayback Machine's capture index lists some captures more than once. `src wayback microsoft.com --limit 3` returned the same 1996 capture three times ([Commands](Commands#registry-sources)). Ask for more results, or read the dates. The query `src` sends also asks for 10 rows, whatever `--limit` says; `--limit` cuts the list afterwards.
+The Wayback Machine's capture index lists some captures more than once. In 0.1.0, `src wayback microsoft.com --limit 3` returned the same 1996 capture three times. Since 0.2.0 the query asks the index to collapse adjacent identical captures (`collapse=digest`), and the same command returns three different captures from October 1996 ([Commands](Commands#registry-sources)). The query `src` sends still asks for 10 rows, whatever `--limit` says; `--limit` cuts the list afterwards.
 
 ## Gazetteer order
 

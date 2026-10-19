@@ -32,7 +32,7 @@ A proleptic date is one written in a calendar that was not yet in use: any Grego
 
 ## How many sources does it know?
 
-The registry holds 85 sources at 0.1.0: 53 in tier 1 (primary or expert-curated), 27 in tier 2 (curated reference and aggregators) and 5 in tier 3 (crowd-sourced). 22 have a JSON search that `src` runs, 9 are reached through their own commands (`wd`, `wp`, `place`, `oa`, `doi`, `cal`), and 54 are linked, not queried. `hw.py lint` prints the counts.
+The registry holds 85 sources at 0.2.0: 53 in tier 1 (primary or expert-curated), 27 in tier 2 (curated reference and aggregators) and 5 in tier 3 (crowd-sourced). 22 have a JSON search that `src` runs, 10 are reached through their own commands (`wd`, `wp`, `place`, `oa`, `doi`, `cal`), and 53 are linked, not queried. `hw.py lint` prints the counts.
 
 ## How does it stay current?
 

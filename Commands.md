@@ -1,4 +1,4 @@
-Every `hw.py` command, with output from 0.1.0 (commit 6d06bb0) run on 2026-10-18 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
+Every `hw.py` command, with output from 0.2.0 (commit f890f1c) run on 2026-10-18 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
 
 The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS, OpenAlex, Crossref, the Wayback Machine), read with no keys and no contact address. Your answers will differ where those sources have been edited since.
 
@@ -13,16 +13,16 @@ The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS,
 | `wd sparql QUERY_OR_FILE` | `--scholarly`, `--limit` | the Wikidata Query Service (main or scholarly graph); warns on `wdt:` with time properties |
 | `wp summary TITLE`, `wp search QUERY`, `wp assess TITLE` | `--lang` | the article's extract and QID; article search; quality class and redirects |
 | `wp refs TITLE` | `--near PHRASE`, `--lang`, `--limit` (40) | the article's footnotes, or only those cited in the sentence that holds the phrase |
-| `place search NAME` | `--source auto\|pleiades\|chgis\|whg\|wikidata`, `--year N`, `--limit` (5) | gazetteer hits with `[lon, lat]` |
+| `place search NAME` | `--source auto\|pleiades\|chgis\|whg\|wikidata\|ohm`, `--year N`, `--limit` (5) | gazetteer hits with `[lon, lat]`; `ohm` (OpenHistoricalMap) only when named |
 | `place pleiades ID` | | one Pleiades place |
 | `oa search TOPIC` | `--page N`, `--limit` (10), `--filter` | OpenAlex works; page 2 and later need the free key |
-| `doi DOI` | `--title`, `--author`, `--year` | Crossref, then OpenAlex; `all_match` says whether every detail given matches |
+| `doi DOI` | `--title`, `--author`, `--year` | Crossref, then OpenAlex; `all_match` says whether every detail given matches, and the warning says when only the year differs |
 | `src ID QUERY` | `--limit` (10), `--detail N` | any registry source with a JSON search; `--detail` fetches the first N records |
 | `cal date DATE` | `--cal auto\|julian\|gregorian`, `--country CC`, `--cjk` | one date read into every calendar ([How dates are computed](How-Dates-Are-Computed)) |
 | `cal jdn N`, `cal span START END`, `cal era NAME`, `cal cjk DATE`, `cal setup` | `--cjk`, `--force` (setup) | one Julian Day's readings; the exact length between two dates; East Asian eras |
 | `cache get QUESTION`, `cache put FILE`, `cache list` | `--max-age DAYS` | saved answers with their sources |
 | `verify url URL...` | | live, dead, likely_hallucinated or unknown ([How claims are checked](How-Claims-Are-Checked)) |
-| `verify quote` | `--url`, `--quote`, `--refetch` | is the quote a span of the page |
+| `verify quote` | `--url`, `--quote`, `--refetch` | is the quote a span of the page (web pages and PDFs) |
 | `verify doi DOI`, `verify qid QID` | `--title --author --year`; `--label` | does the reference exist and match |
 | `verify sources FILE` | `--offline`, `--any-url` | every source fetched, every quote on its page, independence |
 | `pack init DIR`, `pack add-ref DIR`, `pack csl DIR` | `--question`, `--name`, `--period`, `--commercial`; the add-ref fields | the [research pack](The-Research-Pack) |
@@ -31,7 +31,7 @@ The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS,
 | `keys status`, `keys contact`, `keys openalex`, `keys whg` | `--set`, `--email`, `--yes`, `--token`, `--no-browser`, `--offline` | optional free keys |
 | `lint` | `--ids` | registry and era outline checks |
 
-Environment: `HW_HOME` moves the home folder (default `~/.historywright`); `HW_CONTACT`, `OPENALEX_API_KEY` and `WHG_TOKEN` override the config file; `HW_FIXTURES` and `HW_RECORD` replay and record HTTP for tests ([Development](Development#recording-fixtures)).
+Environment: `HW_HOME` moves the home folder (default: a `.historywright` folder in the working directory when one exists, else `~/.historywright`); `HW_CONTACT`, `OPENALEX_API_KEY` and `WHG_TOKEN` override the config file; `HW_FIXTURES` and `HW_RECORD` replay and record HTTP for tests ([Development](Development#recording-fixtures)).
 
 ## Wikidata
 
@@ -224,7 +224,7 @@ python hw.py wp refs "Microsoft" --near "April 4, 1975"
 
 ## Places
 
-`place search` with no `--source` asks Pleiades and Wikidata, adds CHGIS when the name is written in Chinese characters, and adds the World Historical Gazetteer when a WHG token is set. Coordinates are always `[lon, lat]`. Results come back in each gazetteer's own order, so read them all: for "Alesia", Pleiades lists a settlement in Lakonia first and Caesar's Gallic oppidum third.
+`place search` with no `--source` asks Pleiades and Wikidata, adds CHGIS when the name is written in Chinese characters, and adds the World Historical Gazetteer when a WHG token is set. OpenHistoricalMap is asked only when named (`--source ohm`). Coordinates are always `[lon, lat]`. Results come back in each gazetteer's own order, so read them all: for "Alesia", Pleiades lists a settlement in Lakonia first and Caesar's Gallic oppidum third.
 
 ```sh
 python hw.py place search "Alesia" --source pleiades --limit 3
@@ -341,6 +341,62 @@ python hw.py place search "長安" --source chgis --year 700
 }
 ```
 
+OpenHistoricalMap (`--source ohm`) holds dated borders and places. It matches the exact name or English name, keeps the features that existed in `--year` (a negative year is BC) and gives each one's `start_date`, `end_date`, kind and QID. It is never part of the default search: it is crowd-sourced (tier 3), and its query service gives each client only two request slots. A 429 answer says to wait 30 seconds.
+
+```sh
+python hw.py place search "Kingdom of Prussia" --source ohm --year 1800 --limit 2
+```
+
+<!-- outputs: skip (run from main at f890f1c on 2026-10-18 for this page; not in the verifier program) -->
+```text
+{
+ "ok": true,
+ "query": "Kingdom of Prussia",
+ "year": 1800,
+ "sources": [
+  "ohm"
+ ],
+ "results": [
+  {
+   "source": "ohm",
+   "id": "node/2092843089",
+   "name": "Königreich Preußen",
+   "name_en": "Kingdom of Prussia",
+   "start_date": "1772-09-22",
+   "end_date": "1867-07-01",
+   "kind": "place=country",
+   "wikidata": null,
+   "coord": [
+    16.84203,
+    53.5990315
+   ],
+   "url": "https://www.openhistoricalmap.org/node/2092843089",
+   "licence": "CC0 (OpenHistoricalMap; a license tag on a feature overrides)"
+  },
+  {
+   "source": "ohm",
+   "id": "relation/2748626",
+   "name": "Königreich Preußen",
+   "name_en": "Kingdom of Prussia",
+   "start_date": "1795-10-24",
+   "end_date": "1802-10-08",
+   "kind": "boundary=administrative",
+   "wikidata": "Q27306",
+   "coord": [
+    15.1413486,
+    51.3722236
+   ],
+   "url": "https://www.openhistoricalmap.org/relation/2748626",
+   "licence": "CC0 (OpenHistoricalMap; a license tag on a feature overrides)"
+  }
+ ],
+ "errors": [],
+ "note": "coordinates are [lon, lat]"
+}
+```
+
+The first hit is the kingdom's label point, dated 1772 to 1867; the second is one of its dated boundaries, 1795 to 1802, which carries the QID.
+
 ## Scholarship and DOIs
 
 ```sh
@@ -416,7 +472,7 @@ python hw.py doi 10.20381/ruor-23791 --title "Portfolios of Power: Julius Caesar
 }
 ```
 
-Crossref returned no record for this DOI, so the record comes from OpenAlex (`"source": "openalex"`). The same DOI with another title is what a blended reference looks like ([How claims are checked](How-Claims-Are-Checked#references)).
+Crossref returned no record for this DOI, so the record comes from OpenAlex (`"source": "openalex"`). The same DOI with another title is what a blended reference looks like. When only the year is off, the warning says so and asks for the year printed on the work ([How claims are checked](How-Claims-Are-Checked#references)).
 
 ## Registry sources
 
@@ -433,7 +489,7 @@ python hw.py src wayback microsoft.com --limit 3
  "name": "Wayback Machine CDX",
  "tier": 1,
  "licence": "captures of third-party pages; per site",
- "url": "https://web.archive.org/cdx/search/cdx?url=microsoft.com&output=json&limit=10&fl=timestamp,original,statuscode",
+ "url": "https://web.archive.org/cdx/search/cdx?url=microsoft.com&output=json&limit=10&fl=timestamp,original,statuscode&collapse=digest",
  "count": 3,
  "results": [
   {
@@ -445,27 +501,27 @@ python hw.py src wayback microsoft.com --limit 3
    "url": "https://web.archive.org/web/19961020014044/http://www.microsoft.com:80/"
   },
   {
-   "date": "19961020014044",
+   "date": "19961022175331",
    "title": "http://www.microsoft.com:80/",
    "original": "http://www.microsoft.com:80/",
    "status": "200",
-   "link": "https://web.archive.org/web/19961020014044/http://www.microsoft.com:80/",
-   "url": "https://web.archive.org/web/19961020014044/http://www.microsoft.com:80/"
+   "link": "https://web.archive.org/web/19961022175331/http://www.microsoft.com:80/",
+   "url": "https://web.archive.org/web/19961022175331/http://www.microsoft.com:80/"
   },
   {
-   "date": "19961020014044",
+   "date": "19961025122722",
    "title": "http://www.microsoft.com:80/",
    "original": "http://www.microsoft.com:80/",
    "status": "200",
-   "link": "https://web.archive.org/web/19961020014044/http://www.microsoft.com:80/",
-   "url": "https://web.archive.org/web/19961020014044/http://www.microsoft.com:80/"
+   "link": "https://web.archive.org/web/19961025122722/http://www.microsoft.com:80/",
+   "url": "https://web.archive.org/web/19961025122722/http://www.microsoft.com:80/"
   }
  ],
  "mirror_warning": null
 }
 ```
 
-The index lists the same capture several times, and `src` does not merge them ([Errors and edge cases](Errors-and-Edge-Cases#duplicate-wayback-captures)).
+The query asks the index to collapse adjacent identical captures (`collapse=digest`), so these are three different captures. In 0.1.0 the same capture came back three times ([Errors and edge cases](Errors-and-Edge-Cases#duplicate-wayback-captures)).
 
 ## The cache
 
@@ -548,14 +604,14 @@ python hw.py lint
  "by_route": {
   "wd": 2,
   "wp": 1,
-  "place": 3,
-  "link-out": 54,
+  "place": 4,
+  "link-out": 53,
   "src": 22,
   "cal": 1,
   "oa": 1,
   "doi": 1
  },
- "era_outline_bytes": 6303,
+ "era_outline_bytes": 6747,
  "era_outline_band": "green",
  "problems": [],
  "warnings": [],
@@ -591,7 +647,7 @@ python hw.py keys contact --set you@example.com
 {
  "ok": true,
  "contact": "you@example.com",
- "user_agent": "historywright/0.1.0 (https://github.com/m4bwav/historywright; you@example.com)"
+ "user_agent": "historywright/0.2.0 (https://github.com/m4bwav/historywright; you@example.com)"
 }
 ```
 

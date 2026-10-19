@@ -28,7 +28,7 @@ for s in historywright/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 
 Use the skills folder your agent reads (`~/.claude/skills`, `~/.agents/skills`, `~/.copilot/skills` or `.cursor/skills`). The plugin install, the plain-skills install and the release zip install were not run for this wiki; the author's copy is installed from a local marketplace.
 
-Both routes install main, which can be ahead of the last release. For exactly 0.1.0, download `historywright-0.1.0.zip` from the [release](https://github.com/m4bwav/historywright/releases/tag/v0.1.0), unzip it and link the folders under `skills/` the same way ([Versions and upgrading](Versions-and-Upgrading)).
+Both routes install main, which can be ahead of the last release. For exactly 0.2.0, download `historywright-0.2.0.zip` from the [release](https://github.com/m4bwav/historywright/releases/tag/v0.2.0), unzip it and link the folders under `skills/` the same way ([Versions and upgrading](Versions-and-Upgrading)).
 
 ## First run
 
@@ -39,7 +39,7 @@ python hw.py --version
 ```
 
 ```text
-0.1.0
+0.2.0
 ```
 
 `doctor` says what works on this machine. A fresh install has no contact address, no keys and no East Asian calendar table yet:
@@ -51,11 +51,13 @@ python hw.py doctor
 ```text
 {
  "ok": true,
- "version": "0.1.0",
+ "version": "0.2.0",
  "checks": {
   "python": "<python>",
   "python_ok": true,
   "home": "<home>",
+  "home_from": "HW_HOME",
+  "config": "<home>/config.json",
   "contact": false,
   "keys": {
    "openalex": false,
@@ -70,7 +72,9 @@ python hw.py doctor
   "era_outline": true,
   "dila_table": false,
   "cache_entries": 0,
-  "user_agent": "historywright/0.1.0 (https://github.com/m4bwav/historywright)"
+  "user_agent": "historywright/0.2.0 (https://github.com/m4bwav/historywright)",
+  "pdftotext": false,
+  "cwd_in_skill_folder": false
  },
  "todo": [
   "set a contact address for the User-Agent: hw.py keys contact --set ADDRESS (the user's own)",
@@ -80,7 +84,7 @@ python hw.py doctor
 }
 ```
 
-`<home>` stands for the home folder, `~/.historywright` unless `HW_HOME` moves it. It holds the config file, the answer cache, the fetch log, the pages read, the endpoint pace and the calendar table. `<repo>` is wherever the skills are installed.
+`<home>` stands for the home folder: `HW_HOME` when it is set, else a `.historywright` folder in the working directory when one exists, else `~/.historywright`; `home_from` says which (the run above set `HW_HOME`). It holds the config file, the answer cache, the fetch log, the pages read, the endpoint pace and the calendar table. A project's `.historywright` folder keeps its own cache, fetch log and pages, while keys, the calendar table and the pace stay in `~/.historywright` unless the project folder has its own `config.json`. Run `hw.py` by its full path from the project folder: `cwd_in_skill_folder` is true when it runs from inside the skill folder, where it cannot see the project's folder. `pdftotext` says whether that program is on the PATH; quote checks on PDFs use it when it is, else a built-in reader. `<repo>` is wherever the skills are installed.
 
 ## Keys
 
