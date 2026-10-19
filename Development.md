@@ -25,7 +25,7 @@ python scripts/budget.py
 ```
 
 - `check_skills.py`: the plugin manifest, each skill's frontmatter, a description of at most 700 characters and a body of at most 200 lines, relative links in every markdown file, LF line endings, the evergreen companion files and `hw.py lint`. It fails on any key-like string of 40 or more characters outside `tests/fixtures/`, on a home-folder path, and on an AI credit line. It skips `evals/cases/results/`, which holds local eval output and is git-ignored.
-- `test_hw.py`: 34 tests at 29bc397, offline. HTTP answers come from `tests/fixtures/http/index.json` through `HW_FIXTURES`, and the home folder is a temporary one.
+- `test_hw.py`: 34 tests at 0.1.0 (38 on main), offline. HTTP answers come from `tests/fixtures/http/index.json` through `HW_FIXTURES`, and the home folder is a temporary one.
 - `budget.py`: install size, era outline size and the description tokens every session pays, each with a green, yellow or red band.
 
 ## Recording fixtures

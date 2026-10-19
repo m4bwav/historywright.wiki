@@ -56,4 +56,4 @@ Two value cases (the misattributed quote and the October Revolution date) passed
 
 ## Cost in context
 
-Measured by `scripts/budget.py` on main at 29bc397: the three descriptions add about 492 tokens to every session, the installed files are 274 KB, and the era outline is 6,303 bytes. A skill's body loads only when it fires; the hub's is 119 lines.
+Measured by `scripts/budget.py` on 0.1.0: the three descriptions add about 492 tokens to every session, the installed files are 274 KB, and the era outline is 6,303 bytes. A skill's body loads only when it fires; the hub's is 119 lines.

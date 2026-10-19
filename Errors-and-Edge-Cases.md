@@ -1,4 +1,4 @@
-Every error and odd answer a run of main at 29bc397 showed on 2026-10-18, with its exact output.
+Every error and odd answer a run of 0.1.0 (commit 6d06bb0) showed on 2026-10-18, with its exact output.
 
 ## Exit codes
 
@@ -112,7 +112,7 @@ python hw.py wd claims Caesar
 
 ## Rate limits and blocked sites
 
-- A 401, 403 or 429 is reported as `unknown`, never as a missing page. The Wayback Machine's availability API answered 429 to every request in the 2026-10-18 runs, so a missing page with no archive came back `unknown` ([How claims are checked](How-Claims-Are-Checked#urls-live-dead-likely-hallucinated-or-unknown)).
+- A 401, 403 or 429 is reported as `unknown`, never as a missing page. Before 0.1.0 the Wayback Machine's availability API answered 429 to every request at hw.py's half-second pace, so a missing page with no archive came back `unknown`; 0.1.0 waits 4 seconds per Internet Archive request and got answers ([How claims are checked](How-Claims-Are-Checked#urls-live-dead-likely-hallucinated-or-unknown)).
 - Without a contact address, Wikimedia allows 10 requests a minute; with one, 200. hw.py keeps a per-host pace across separate runs (`pace.json` in the home folder) and waits up to 30 seconds before a request. Set a contact before long sessions ([Getting started](Getting-Started#keys)).
 - Some servers refuse a User-Agent that names a library. hw.py's agent names the tool, its repository and the contact, and no library.
 

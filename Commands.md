@@ -1,4 +1,4 @@
-Every `hw.py` command, with output from main at 29bc397 run on 2026-10-18 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
+Every `hw.py` command, with output from 0.1.0 (commit 6d06bb0) run on 2026-10-18 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
 
 The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS, OpenAlex, Crossref, the Wayback Machine), read with no keys and no contact address. Your answers will differ where those sources have been edited since.
 
@@ -182,7 +182,7 @@ python hw.py wp refs "Microsoft" --near "April 4, 1975"
 {
  "ok": true,
  "title": "Microsoft",
- "references_total": 341,
+ "references_total": 345,
  "url": "https://en.wikipedia.org/wiki/Microsoft",
  "role": "finder: read each reference and cite it, not the article",
  "sentence": "Gates and Allen established Microsoft on April 4, 1975, with Gates as CEO, and Allen suggested the name \"Micro-Soft\", short for micro-computer software.",

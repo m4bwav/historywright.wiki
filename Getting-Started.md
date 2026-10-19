@@ -26,9 +26,9 @@ git clone https://github.com/m4bwav/historywright
 for s in historywright/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ```
 
-Use the skills folder your agent reads (`~/.claude/skills`, `~/.agents/skills`, `~/.copilot/skills` or `.cursor/skills`). The plugin install and the plain-skills install were not run for this wiki; the author's copy is installed from a local marketplace.
+Use the skills folder your agent reads (`~/.claude/skills`, `~/.agents/skills`, `~/.copilot/skills` or `.cursor/skills`). The plugin install, the plain-skills install and the release zip install were not run for this wiki; the author's copy is installed from a local marketplace.
 
-There is no release yet. Both routes install main as it is ([Versions and upgrading](Versions-and-Upgrading)).
+Both routes install main, which can be ahead of the last release. For exactly 0.1.0, download `historywright-0.1.0.zip` from the [release](https://github.com/m4bwav/historywright/releases/tag/v0.1.0), unzip it and link the folders under `skills/` the same way ([Versions and upgrading](Versions-and-Upgrading)).
 
 ## First run
 

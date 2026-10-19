@@ -1,4 +1,4 @@
-The hub never does date arithmetic in its head: reign lengths, ages, BCE crossings, Old Style dates and era names all go through `hw.py cal`. This page states the rules it follows, each with the output of main at 29bc397.
+The hub never does date arithmetic in its head: reign lengths, ages, BCE crossings, Old Style dates and era names all go through `hw.py cal`. This page states the rules it follows, each with the output of 0.1.0 (commit 6d06bb0).
 
 ## The rules
 

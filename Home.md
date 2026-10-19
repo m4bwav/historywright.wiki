@@ -39,4 +39,4 @@ Asked "When was Julius Caesar born?", the agent reads all four of Wikidata's sta
 - [Versions and upgrading](Versions-and-Upgrading): what changed on main, and the doc errors this wiki found.
 - [Development](Development): layout, checks, fixtures, evals, releases.
 
-Elsewhere: the [README](https://github.com/m4bwav/historywright#readme), the [CHANGELOG](https://github.com/m4bwav/historywright/blob/main/CHANGELOG.md) and the [issues](https://github.com/m4bwav/historywright/issues). Version 0.1.0 is not released yet; this wiki describes main at 29bc397 (2026-10-18).
+Elsewhere: the [README](https://github.com/m4bwav/historywright#readme), the [CHANGELOG](https://github.com/m4bwav/historywright/blob/main/CHANGELOG.md) and the [issues](https://github.com/m4bwav/historywright/issues). This wiki describes 0.1.0, released on 2026-10-18 ([Versions and upgrading](Versions-and-Upgrading)).

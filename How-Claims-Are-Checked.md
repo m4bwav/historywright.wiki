@@ -1,4 +1,4 @@
-historywright's central rule: a claim counts only when a page this run fetched and read supports it, in words `hw.py verify` can find on that page. This page states how each check decides, from the code at 29bc397, with real output.
+historywright's central rule: a claim counts only when a page this run fetched and read supports it, in words `hw.py verify` can find on that page. This page states how each check decides, from the code of 0.1.0 (commit 6d06bb0), with real output.
 
 ## URLs: live, dead, likely hallucinated or unknown
 
@@ -19,7 +19,7 @@ python hw.py verify url "https://en.wikipedia.org/wiki/Julius_Caesar" "https://e
 
 ```text
 {
- "ok": true,
+ "ok": false,
  "results": [
   {
    "url": "https://en.wikipedia.org/wiki/Julius_Caesar",
@@ -28,15 +28,15 @@ python hw.py verify url "https://en.wikipedia.org/wiki/Julius_Caesar" "https://e
   },
   {
    "url": "https://en.wikipedia.org/wiki/The_Fourth_Gallic_Diary_of_Caesar",
-   "label": "unknown",
+   "label": "likely_hallucinated",
    "status": 404,
-   "why": "Wayback check failed (HTTP 429)"
+   "why": "no live page and no archived copy"
   }
  ]
 }
 ```
 
-The second page answered 404, but the Wayback Machine's availability API answered 429 (too many requests) in both runs on 2026-10-18, so the label is `unknown`, not `likely_hallucinated`. A rate limit is never read as absence. The offline test suite checks the `likely_hallucinated` label against a recorded 404 with no archived copy.
+The second page answered 404 and the Wayback Machine has no copy of it, so the label is `likely_hallucinated`, and the command exits 1 because one URL failed. Had the Wayback Machine answered 429 (too many requests), the label would be `unknown`: a rate limit is never read as absence. In the first wiki runs it did answer 429, at a pace of one request every half second; 0.1.0 waits 4 seconds between requests to the Internet Archive, and the runs on 2026-10-18 against 0.1.0 got an answer.
 
 ## Quotes: is it a span of the page?
 
