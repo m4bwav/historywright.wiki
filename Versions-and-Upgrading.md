@@ -2,16 +2,27 @@
 
 | Version | Date | Commit | Get it |
 |---|---|---|---|
+| 0.5.0 | 2026-11-01 | 3239fbf | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.5.0): `historywright-0.5.0.zip`, same contents |
 | 0.4.0 | 2026-11-01 | d0ba8f6 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.4.0): `historywright-0.4.0.zip`, same contents |
 | 0.3.0 | 2026-10-24 | 5c39462 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.3.0): `historywright-0.3.0.zip`, same contents |
 | 0.2.0 | 2026-10-18 | f890f1c | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.2.0): `historywright-0.2.0.zip`, same contents |
 | 0.1.0 | 2026-10-18 | 6d06bb0 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.1.0): `historywright-0.1.0.zip` holds `skills/`, the README, LICENSE and SECURITY.md |
 
-The pages of this wiki were run against 0.4.0. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
+The pages of this wiki were run against 0.5.0. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
 
 ## On main, not yet released
 
-Nothing yet: main is at 0.4.0.
+Nothing yet: main is at 0.5.0.
+
+## 0.5.0
+
+On 2026-11-01 (CHANGELOG C-20261101-3 to C-20261101-8):
+
+- `verify quote` matches OCR of the long s: when the normalised match fails, every s inside a word is read as f and the match is tried again, labelled `normalised, long s read as f (pre-1800 print)` ([How claims are checked](How-Claims-Are-Checked#quotes-is-it-a-span-of-the-page)).
+- `validate-pack` refuses an EDTF interval that runs backwards and a `jdn` range outside the EDTF's days; the contract shows `1790/1840`, `1790~/1840`, `1790/..` and `../1840` ([The research pack](The-Research-Pack#validate)).
+- A `sources.json` claim may carry `measured: {scale, how}` and a sheet `locator` in place of a quote; `verify sources` reports it as `measured` ([How claims are checked](How-Claims-Are-Checked#sources-fetched-quoted-independent)).
+- `pack add-ref` takes IIIF manifests (`--canvas N`), IIIF image services and their `info.json`, and `--ia ITEM --canvas N` for Internet Archive book pages, with `--size` (default 2000) ([The research pack](The-Research-Pack#reference-images)).
+- The era outline's South Asia entry names Shimada 2013 (Brill, open access) for the long and short Satavahana chronologies.
 
 ## 0.4.0
 
@@ -65,6 +76,17 @@ All dates 2026, all on main.
 - Plain skills: `git pull` in the clone; the linked folders follow. From the release zip: unzip the new one over the old folders.
 
 The home folder (`~/.historywright`: config, cache, fetch log, pages, the DILA table) is kept across upgrades, and nothing in it changed format since the first commit. From 0.2.0, a `.historywright` folder in the working directory is used in place of `~/.historywright` when it exists ([Getting started](Getting-Started#first-run)).
+
+## From 0.4.0 to 0.5.0
+
+These answers differ (the wiki's run of 0.5.0 on 2026-11-01, and the same inputs run from `git archive d0ba8f6` that day):
+
+| Input | At 0.4.0 | At 0.5.0 |
+|---|---|---|
+| `validate-pack` on a pack with `1840/1790` and a `jdn` outside `1790/1840` | passes | two problems, exit 1 |
+| `verify sources` with a `measured` claim and no quote | `has no supporting quote`, exit 1 | passes, the claim reported as `measured` |
+| `pack add-ref --ia ITEM --canvas N` | not an option (exit 2) | downloads the page image through IIIF |
+| `lint` | era outline 6,840 bytes | 7,254 bytes |
 
 ## From 0.2.0 to 0.4.0
 

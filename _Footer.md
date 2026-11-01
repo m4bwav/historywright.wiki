@@ -1,1 +1,1 @@
-This wiki describes historywright 0.4.0 (released 2026-11-01, commit d0ba8f6) and was last updated on 2026-11-01. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/historywright/issues).
+This wiki describes historywright 0.5.0 (released 2026-11-01, commit 3239fbf) and was last updated on 2026-11-01. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/historywright/issues).

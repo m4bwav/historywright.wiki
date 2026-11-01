@@ -1,4 +1,4 @@
-Every `hw.py` command, with output from 0.4.0 (commit d0ba8f6) run on 2026-11-01 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
+Every `hw.py` command, with output from 0.5.0 (commit 3239fbf) run on 2026-11-01 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
 
 The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS, OpenAlex, Crossref, the Wayback Machine), read with no keys and no contact address. Your answers will differ where those sources have been edited since.
 
@@ -26,7 +26,7 @@ The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS,
 | `fetch URL` | `--find WORD` (repeatable), `--refetch` | read a page into the run's page store and fetch log without a quote, write its text to a `.txt` file, and count each `--find` term in context, also in long-s spellings ("fhot" for "shot") |
 | `verify doi DOI`, `verify qid QID` | `--title --author --year`; `--label` | does the reference exist and match |
 | `verify sources FILE` | `--offline`, `--any-url` | every source fetched, every quote on its page, independence |
-| `pack init DIR`, `pack add-ref DIR`, `pack csl DIR` | `--question`, `--name`, `--period`, `--commercial`, `--mechanism`; the add-ref fields | the [research pack](The-Research-Pack) |
+| `pack init DIR`, `pack add-ref DIR`, `pack csl DIR` | `--question`, `--name`, `--period`, `--commercial`, `--mechanism`; the add-ref fields, with `--canvas`, `--ia` and `--size` for IIIF and Internet Archive pages (0.5.0) | the [research pack](The-Research-Pack) |
 | `validate-pack DIR` | `--network` | the pack contract |
 | `probe` | `--only ID,ID` | call registry endpoints; ok, moved, gone, blocked, unreachable |
 | `keys status`, `keys contact`, `keys openalex`, `keys whg` | `--set`, `--email`, `--yes`, `--token`, `--no-browser`, `--offline` | optional free keys |
@@ -687,7 +687,7 @@ python hw.py lint
   "oa": 1,
   "doi": 1
  },
- "era_outline_bytes": 6840,
+ "era_outline_bytes": 7254,
  "era_outline_band": "green",
  "problems": [],
  "warnings": [],
@@ -723,7 +723,7 @@ python hw.py keys contact --set you@example.com
 {
  "ok": true,
  "contact": "you@example.com",
- "user_agent": "historywright/0.4.0 (https://github.com/m4bwav/historywright; you@example.com)"
+ "user_agent": "historywright/0.5.0 (https://github.com/m4bwav/historywright; you@example.com)"
 }
 ```
 

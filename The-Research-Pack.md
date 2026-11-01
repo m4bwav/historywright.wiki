@@ -72,6 +72,40 @@ A filled example, the 1790-1840 sawmill pack's water path cited to Evans 1795, H
 - Only collection records: a museum, archive or Commons file page, with the object's own date and an accession number or file page. Never an image search result, a film still or a generated picture.
 - A licence on every image. A non-commercial image needs `nc: true` and never enters a pack marked commercial.
 
+Since 0.5.0 `--image` also takes a IIIF Presentation 2 or 3 manifest with `--canvas N` (1-based), or a IIIF Image API 2 or 3 service or its `info.json`. `--ia ITEM --canvas N` reads a page of an Internet Archive book through the archive's IIIF manifest and fills `--page` itself, so a book plate with no URL of its own can be added. `--size` caps the long side (default 2000 pixels, kept inside the service's limits), and the entry records the manifest, canvas, service and size under `iiif`. Page 301 of Evans 1795, a plate, added to the sawmill pack started above:
+
+```sh
+python hw.py pack add-ref sawmill --ia youngmillwrightm00evan --canvas 301 --title "Evans 1795, a plate" --licence "public domain" --object-date 1795 --place Philadelphia --accession youngmillwrightm00evan --institution "Internet Archive"
+```
+
+```text
+{
+ "ok": true,
+ "ref": {
+  "file": "refs/internet-archive-youngmillwrightm00evan.jpg",
+  "title": "Evans 1795, a plate",
+  "object_date": "1795",
+  "place": "Philadelphia",
+  "accession": "youngmillwrightm00evan",
+  "institution": "Internet Archive",
+  "url": "https://archive.org/details/youngmillwrightm00evan/page/n300",
+  "image_url": "https://iiif.archive.org/image/iiif/3/youngmillwrightm00evan%2Fyoungmillwrightm00evan_jp2.zip%2Fyoungmillwrightm00evan_jp2%2Fyoungmillwrightm00evan_0301.jp2/full/!2000,2000/0/default.jpg",
+  "licence": "public domain",
+  "author": null,
+  "nc": false,
+  "retrieved": "<today>",
+  "sha256": "e1362f728392361e242afb0a584573e4e309cfa00581cf88e11cd1d444da0101",
+  "bytes": 550396,
+  "iiif": {
+   "manifest": "https://iiif.archive.org/iiif/3/youngmillwrightm00evan/manifest.json",
+   "canvas": 301,
+   "service": "https://iiif.archive.org/image/iiif/3/youngmillwrightm00evan%2Fyoungmillwrightm00evan_jp2.zip%2Fyoungmillwrightm00evan_jp2%2Fyoungmillwrightm00evan_0301.jp2",
+   "size": "!2000,2000"
+  }
+ }
+}
+```
+
 The skill searches CC0 collections first (`hw.py src met`, `cleveland`, `artic`, `getty`), then Commons and Europeana. An empty search is a finding: it goes into `completeness` with the reason.
 
 ## Validate
@@ -137,6 +171,26 @@ python hw.py validate-pack pack-bad
  "warnings": []
 }
 ```
+
+Since 0.5.0 dates and timeline rows written as EDTF intervals are checked too: `1790/1840` (working years), `1790~/1840` (began about 1790), `1790/..` (still running) and `../1840` (start unknown) pass; an interval that ends before it starts fails, and so does a `jdn` range outside the days the EDTF covers (either calendar's reading of the bounds is accepted). A copy of the good pack with the timeline row's `when` set to `1840/1790` and Caesar's birth `edtf` set to `1790/1840`, its `jdn` left at 100 BC:
+
+```sh
+python hw.py validate-pack pack-interval
+```
+
+```text
+{
+ "ok": false,
+ "pack": "pack-interval",
+ "problems": [
+  "entity Julius Caesar birth: jdn [1685091, 1685092] falls outside the days '1790/1840' covers [2374845, 2393483]",
+  "timeline row 0: interval '1840/1790' ends before it starts"
+ ],
+ "warnings": []
+}
+```
+
+0.4.0 passed the same pack.
 
 `validate-pack --network` also re-reads every quote and DOI. `verify sources` checks the sources on their own ([How claims are checked](How-Claims-Are-Checked#sources-fetched-quoted-independent)).
 

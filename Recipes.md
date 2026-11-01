@@ -1,4 +1,4 @@
-Real tasks, each run as shown on 2026-11-01 against 0.4.0 (commit d0ba8f6). With the skills installed, an agent runs these steps itself when you ask in plain words; the commands are here for checking its work, or for using `hw.py` without an agent.
+Real tasks, each run as shown on 2026-11-01 against 0.5.0 (commit 3239fbf). With the skills installed, an agent runs these steps itself when you ask in plain words; the commands are here for checking its work, or for using `hw.py` without an agent.
 
 ## Check a date in an old English letter
 
@@ -79,6 +79,22 @@ python hw.py verify quote --url "https://penelope.uchicago.edu/Thayer/E/Roman/Te
 ```
 
 `"found": false` means the page does not say it, whoever the quote is credited to.
+
+In a book printed before about 1800, OCR reads the long s as f. Quote it in modern spelling; from 0.5.0 hw.py tries the f reading:
+
+```sh
+python hw.py verify quote --url "https://archive.org/download/youngmillwrightm00evan/youngmillwrightm00evan_djvu.txt" --quote "a sufficient guide to save thousands"
+```
+
+```text
+{
+ "found": true,
+ "match": "normalised, long s read as f (pre-1800 print)",
+ "ok": true,
+ "url": "https://archive.org/download/youngmillwrightm00evan/youngmillwrightm00evan_djvu.txt",
+ "source_text": "fetched now"
+}
+```
 
 ## Check a bibliography an AI wrote
 

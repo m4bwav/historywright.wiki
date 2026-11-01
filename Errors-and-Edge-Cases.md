@@ -1,4 +1,4 @@
-Every error and odd answer a run of 0.4.0 (commit d0ba8f6) showed on 2026-11-01, with its exact output.
+Every error and odd answer a run of 0.5.0 (commit 3239fbf) showed on 2026-11-01, with its exact output.
 
 ## Exit codes
 
@@ -203,6 +203,32 @@ Two more:
 
 - Before 2026-10-18, `"709 AUC"` and `"1300 AH"` (the year first) were read as AD 709 and AD 1300 with no warning, and `"AH 1300"` gave the days of 1882 instead of those of AH 1300. Both were fixed before 0.1.0 ([How dates are computed](How-Dates-Are-Computed#roman-and-islamic-years)).
 - In 0.1.0, `read_as` for an AH year showed only the Western year it begins in (`"label": "1882"` for AH 1300). Since 0.2.0 it reads `"label": "AH 1300"`, with that Western year under `western_start`. `jdn` and `edtf` give the year's real extent.
+
+## Pack dates that run backwards
+
+Since 0.5.0 `validate-pack` fails on an EDTF interval that ends before it starts, and on a `jdn` range outside the days its EDTF covers:
+
+```sh
+python hw.py validate-pack pack-interval
+```
+
+```text
+{
+ "ok": false,
+ "pack": "pack-interval",
+ "problems": [
+  "entity Julius Caesar birth: jdn [1685091, 1685092] falls outside the days '1790/1840' covers [2374845, 2393483]",
+  "timeline row 0: interval '1840/1790' ends before it starts"
+ ],
+ "warnings": []
+}
+```
+
+The pack and the rules are on [The research pack](The-Research-Pack#validate).
+
+## Quotes in books printed before 1800
+
+OCR reads the long s as f, so a quote in modern spelling misses. Since 0.5.0 `verify quote` tries again with every s inside a word read as f and labels the match `normalised, long s read as f (pre-1800 print)` ([How claims are checked](How-Claims-Are-Checked#quotes-is-it-a-span-of-the-page)). On the Internet Archive, give the item's `download/ITEM/ITEM_djvu.txt` URL: the `stream/` URL of the same text returned `found: false` for a quote the download URL matched (2026-11-01).
 
 ## Not a QID
 
