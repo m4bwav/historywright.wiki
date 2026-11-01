@@ -1,4 +1,4 @@
-historywright's central rule: a claim counts only when a page this run fetched and read supports it, in words `hw.py verify` can find on that page. This page states how each check decides, from the code of 0.2.0 (commit f890f1c), with real output.
+historywright's central rule: a claim counts only when a page this run fetched and read supports it, in words `hw.py verify` can find on that page. This page states how each check decides, from the code of 0.4.0 (commit d0ba8f6), with real output.
 
 ## URLs: live, dead, likely hallucinated or unknown
 
@@ -36,7 +36,7 @@ python hw.py verify url "https://en.wikipedia.org/wiki/Julius_Caesar" "https://e
 }
 ```
 
-The second page answered 404 and the Wayback Machine has no copy of it, so the label is `likely_hallucinated`, and the command exits 1 because one URL failed. Had the Wayback Machine answered 429 (too many requests), the label would be `unknown`: a rate limit is never read as absence. In the first wiki runs it did answer 429, at a pace of one request every half second. Since 0.1.0 hw.py waits 4 seconds between requests to the Internet Archive, and the runs on 2026-10-18 against 0.1.0 and 0.2.0 got an answer.
+The second page answered 404 and the Wayback Machine has no copy of it, so the label is `likely_hallucinated`, and the command exits 1 because one URL failed. Had the Wayback Machine answered 429 (too many requests), the label would be `unknown`: a rate limit is never read as absence. In the first wiki runs it did answer 429, at a pace of one request every half second. Since 0.1.0 hw.py waits 4 seconds between requests to the Internet Archive, and the runs against 0.1.0, 0.2.0, 0.3.0 and 0.4.0 got an answer.
 
 ## Quotes: is it a span of the page?
 
@@ -46,6 +46,7 @@ The second page answered 404 and the Wayback Machine has no copy of it, so the l
 python hw.py verify quote --url "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html" --quote "He died in the fifty-sixth year of his age"
 ```
 
+<!-- outputs: skip (LacusCurtius refused every connection on 2026-11-01; this output is from the 0.2.0 run on 2026-10-18) -->
 ```text
 {
  "found": true,

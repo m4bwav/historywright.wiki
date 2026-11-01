@@ -2,14 +2,35 @@
 
 | Version | Date | Commit | Get it |
 |---|---|---|---|
+| 0.4.0 | 2026-11-01 | d0ba8f6 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.4.0): `historywright-0.4.0.zip`, same contents |
+| 0.3.0 | 2026-10-24 | 5c39462 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.3.0): `historywright-0.3.0.zip`, same contents |
 | 0.2.0 | 2026-10-18 | f890f1c | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.2.0): `historywright-0.2.0.zip`, same contents |
 | 0.1.0 | 2026-10-18 | 6d06bb0 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.1.0): `historywright-0.1.0.zip` holds `skills/`, the README, LICENSE and SECURITY.md |
 
-The pages of this wiki were run against 0.2.0. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
+The pages of this wiki were run against 0.4.0. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
 
 ## On main, not yet released
 
-Nothing yet: main is at 0.2.0.
+Nothing yet: main is at 0.4.0.
+
+## 0.4.0
+
+On 2026-11-01 (CHANGELOG C-20261024-1, C-20261024-2, C-20261101-1 and C-20261101-2). The first two were meant for 0.3.0, but its tag was cut before they merged:
+
+- `hw.py fetch URL [--find WORD]` reads a page into the run's page store and fetch log without a quote, writes its text to a `.txt` file and counts each term in context, also in long-s spellings for pre-1800 OCR ([Commands](Commands#reading-a-page-without-a-quote)). Before, storing a page took `verify quote` with a made-up quote.
+- `pack init --mechanism` adds a "Water path" subsection to the Mechanism section, with `<fill: ...>` placeholders that `validate-pack` fails on until they are filled or the subsection is deleted ([The research pack](The-Research-Pack#start-a-pack)).
+- `src commons` returns images and drawings only; PDFs and DjVu scans no longer come back among them.
+- The registry notes say which hosts refuse hw.py (Gallica and the Qatar Digital Library behind Cloudflare), that DPLA needs a key, and that HathiTrust answers.
+
+## 0.3.0
+
+On 2026-10-24 (CHANGELOG C-20261021-1 to C-20261023-3):
+
+- Ten art and provenance sources (Getty Provenance, Museo Egizio, auction-price sites), all linked rather than queried; `src artic` sends the header the Art Institute's API now requires, and `probe` sends each source's search headers.
+- `src loc-habs` searches the HABS/HAER/HALS collection: measured drawings, photographs and data pages of US buildings and machinery ([Commands](Commands#registry-sources)).
+- `pack add-ref` refuses a non-commercial image in a commercial pack before downloading, never overwrites another image's file (`-2`, `-3`), and keeps the accession's tail in long names. "CC BY 4.0 licence" no longer reads as non-commercial.
+- `validate-pack` fails on unedited templates (placeholders in answer.md, empty `- ` items in anachronism.md) and no longer crashes on a fresh pack; `pack init --mechanism` adds a required Mechanism section for machines.
+- 96 registry sources (85 at 0.2.0).
 
 ## 0.2.0
 
@@ -45,6 +66,16 @@ All dates 2026, all on main.
 
 The home folder (`~/.historywright`: config, cache, fetch log, pages, the DILA table) is kept across upgrades, and nothing in it changed format since the first commit. From 0.2.0, a `.historywright` folder in the working directory is used in place of `~/.historywright` when it exists ([Getting started](Getting-Started#first-run)).
 
+## From 0.2.0 to 0.4.0
+
+These answers differ (the wiki's runs of 0.2.0 on 2026-10-18 and 0.4.0 on 2026-11-01, apart from the version number and live counts):
+
+| Input | At 0.2.0 | At 0.4.0 |
+|---|---|---|
+| `lint` | 85 sources, `src` 22, `link-out` 53 | 96 sources, `src` 23, `link-out` 63 |
+| `validate-pack` on a fresh `pack init` | crashed on the empty `sources.json` | lists every unedited template as a problem, exit 1 |
+| `fetch URL` | not a command (exit 2) | stores the page and prints its text file |
+
 ## From 0.1.0 to 0.2.0
 
 These answers differ; the rest are the same (the wiki's runs of both versions on 2026-10-18 differ only here, apart from the version number):
@@ -76,7 +107,7 @@ The new behaviour is on [How dates are computed](How-Dates-Are-Computed#roman-an
 
 ## Doc errors fixed on 2026-10-18
 
-Found while writing this wiki and fixed in b3b4193 (docs only; the examples on these pages were first run at 29bc397, then again at 0.1.0 and 0.2.0):
+Found while writing this wiki and fixed in b3b4193 (docs only; the examples on these pages were first run at 29bc397, then again at 0.1.0, 0.2.0 and 0.4.0):
 
 1. The README, `plugin.json` and the `historywright-sources` skill said the registry holds "about 60 sources"; it holds 85 (`hw.py lint`).
 2. The README presented a table of four lines as what `hw.py wd claims Q1048 --prop P569` prints; the command prints JSON ([Commands](Commands#wikidata)), and the README now calls the lines a summary.

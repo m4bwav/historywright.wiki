@@ -28,7 +28,7 @@ for s in historywright/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 
 Use the skills folder your agent reads (`~/.claude/skills`, `~/.agents/skills`, `~/.copilot/skills` or `.cursor/skills`). The plugin install, the plain-skills install and the release zip install were not run for this wiki; the author's copy is installed from a local marketplace.
 
-Both routes install main, which can be ahead of the last release. For exactly 0.2.0, download `historywright-0.2.0.zip` from the [release](https://github.com/m4bwav/historywright/releases/tag/v0.2.0), unzip it and link the folders under `skills/` the same way ([Versions and upgrading](Versions-and-Upgrading)).
+Both routes install main, which can be ahead of the last release. For exactly 0.4.0, download `historywright-0.4.0.zip` from the [release](https://github.com/m4bwav/historywright/releases/tag/v0.4.0), unzip it and link the folders under `skills/` the same way ([Versions and upgrading](Versions-and-Upgrading)).
 
 ## First run
 
@@ -39,7 +39,7 @@ python hw.py --version
 ```
 
 ```text
-0.2.0
+0.4.0
 ```
 
 `doctor` says what works on this machine. A fresh install has no contact address, no keys and no East Asian calendar table yet:
@@ -51,7 +51,7 @@ python hw.py doctor
 ```text
 {
  "ok": true,
- "version": "0.2.0",
+ "version": "0.4.0",
  "checks": {
   "python": "<python>",
   "python_ok": true,
@@ -67,12 +67,12 @@ python hw.py doctor
   },
   "registry": {
    "path": "<repo>/skills/historywright-sources/references/registry.json",
-   "sources": 85
+   "sources": 96
   },
   "era_outline": true,
   "dila_table": false,
   "cache_entries": 0,
-  "user_agent": "historywright/0.2.0 (https://github.com/m4bwav/historywright)",
+  "user_agent": "historywright/0.4.0 (https://github.com/m4bwav/historywright)",
   "pdftotext": false,
   "cwd_in_skill_folder": false
  },

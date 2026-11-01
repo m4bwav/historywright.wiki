@@ -1,4 +1,4 @@
-Every `hw.py` command, with output from 0.2.0 (commit f890f1c) run on 2026-10-18 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
+Every `hw.py` command, with output from 0.4.0 (commit d0ba8f6) run on 2026-11-01 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
 
 The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS, OpenAlex, Crossref, the Wayback Machine), read with no keys and no contact address. Your answers will differ where those sources have been edited since.
 
@@ -23,9 +23,10 @@ The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS,
 | `cache get QUESTION`, `cache put FILE`, `cache list` | `--max-age DAYS` | saved answers with their sources |
 | `verify url URL...` | | live, dead, likely_hallucinated or unknown ([How claims are checked](How-Claims-Are-Checked)) |
 | `verify quote` | `--url`, `--quote`, `--refetch` | is the quote a span of the page (web pages and PDFs) |
+| `fetch URL` | `--find WORD` (repeatable), `--refetch` | read a page into the run's page store and fetch log without a quote, write its text to a `.txt` file, and count each `--find` term in context, also in long-s spellings ("fhot" for "shot") |
 | `verify doi DOI`, `verify qid QID` | `--title --author --year`; `--label` | does the reference exist and match |
 | `verify sources FILE` | `--offline`, `--any-url` | every source fetched, every quote on its page, independence |
-| `pack init DIR`, `pack add-ref DIR`, `pack csl DIR` | `--question`, `--name`, `--period`, `--commercial`; the add-ref fields | the [research pack](The-Research-Pack) |
+| `pack init DIR`, `pack add-ref DIR`, `pack csl DIR` | `--question`, `--name`, `--period`, `--commercial`, `--mechanism`; the add-ref fields | the [research pack](The-Research-Pack) |
 | `validate-pack DIR` | `--network` | the pack contract |
 | `probe` | `--only ID,ID` | call registry endpoints; ok, moved, gone, blocked, unreachable |
 | `keys status`, `keys contact`, `keys openalex`, `keys whg` | `--set`, `--email`, `--yes`, `--token`, `--no-browser`, `--offline` | optional free keys |
@@ -182,7 +183,7 @@ python hw.py wp refs "Microsoft" --near "April 4, 1975"
 {
  "ok": true,
  "title": "Microsoft",
- "references_total": 345,
+ "references_total": 350,
  "url": "https://en.wikipedia.org/wiki/Microsoft",
  "role": "finder: read each reference and cite it, not the article",
  "sentence": "Gates and Allen established Microsoft on April 4, 1975, with Gates as CEO, and Allen suggested the name \"Micro-Soft\", short for micro-computer software.",
@@ -408,7 +409,7 @@ python hw.py oa search "Julius Caesar late Roman Republic" --limit 2
  "ok": true,
  "api": "openalex",
  "keyed": false,
- "count": 6125,
+ "count": 6569,
  "page": 1,
  "works": [
   {
@@ -434,7 +435,7 @@ python hw.py oa search "Julius Caesar late Roman Republic" --limit 2
    "authors": [
     "Remington Edward. Rose"
    ],
-   "venue": "Medical Entomology and Zoology",
+   "venue": "University Microfilms International eBooks",
    "oa_url": null
   }
  ]
@@ -523,6 +524,81 @@ python hw.py src wayback microsoft.com --limit 3
 
 The query asks the index to collapse adjacent identical captures (`collapse=digest`), so these are three different captures. In 0.1.0 the same capture came back three times ([Errors and edge cases](Errors-and-Edge-Cases#duplicate-wayback-captures)).
 
+The Library of Congress's HABS/HAER/HALS collection has its own source, `loc-habs`, for measured drawings and photographs of US buildings and machinery. Each record carries its call number, a contents count and a 1,024-pixel image:
+
+```sh
+python hw.py src loc-habs "sawmill" --limit 2
+```
+
+```text
+{
+ "ok": true,
+ "source": "loc-habs",
+ "name": "HABS/HAER/HALS (Library of Congress)",
+ "tier": 1,
+ "licence": "public domain (US government documentation; LoC: no known restrictions)",
+ "url": "https://www.loc.gov/collections/historic-american-buildings-landscapes-and-engineering-records/?q=sawmill&fo=json&c=10",
+ "count": 2,
+ "results": [
+  {
+   "title": "Buttery Sawmill, Silvermine, Fairfield County, CT",
+   "url": "https://www.loc.gov/item/ct0117/",
+   "id": "http://www.loc.gov/item/ct0117/",
+   "call_number": "HABS CONN,1-SILM,1-",
+   "contents": "Photo(s): 4 | Measured Drawing(s): 9 | Data Page(s): 4",
+   "location": [
+    "fairfield county",
+    "connecticut",
+    "silvermine"
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/ct/ct0100/ct0117/photos/022529pv.jpg#h=732&w=1024"
+  },
+  {
+   "title": "Sawmill, U.S. Route 11, Sperryville, Rappahannock County, VA",
+   "url": "https://www.loc.gov/item/va0880/",
+   "id": "http://www.loc.gov/item/va0880/",
+   "call_number": "HABS VA,79-SPER.V,2-",
+   "contents": "Photo(s): 3",
+   "location": [
+    "sperryville",
+    "virginia",
+    "rappahannock county"
+   ],
+   "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/va/va0800/va0880/photos/305482pv.jpg#h=1024&w=743"
+  }
+ ],
+ "mirror_warning": null
+}
+```
+
+## Reading a page without a quote
+
+`verify url` only checks that a page exists and stores nothing. `fetch` reads the page into the run's page store and fetch log, so `verify sources` accepts it later, and writes its readable text to a `.txt` file. Each `--find` counts a word or phrase and shows it in context. For pre-1800 printing it also tries the long-s spellings that OCR produces ("fhot" for "shot"):
+
+```sh
+python hw.py fetch https://en.wikipedia.org/wiki/Ides_of_March --find "Kalends"
+```
+
+```text
+{
+ "ok": true,
+ "url": "https://en.wikipedia.org/wiki/Ides_of_March",
+ "source_text": "fetched now",
+ "chars": 15199,
+ "text_file": "<home>/pages/c6c2680d89960149e41dbb938936af69d830d277.txt",
+ "finds": [
+  {
+   "term": "Kalends",
+   "spelling": "kalends",
+   "count": 1,
+   "snippets": [
+    "e 13th for most months, but the 15th in March, May, July, and October), and the Kalends (1st of the following month). Originally the Ides were supposed to be determine"
+   ]
+  }
+ ]
+}
+```
+
 ## The cache
 
 The hub saves every answer it researched. The entry is a JSON file with `question`, `reading`, `answer`, `confidence` and `sources`, each source with `url`, `title`, `retrieved` and the supporting `quote`.
@@ -595,23 +671,23 @@ python hw.py lint
 ```text
 {
  "ok": true,
- "sources": 85,
+ "sources": 96,
  "by_tier": {
   "3": 5,
-  "1": 53,
-  "2": 27
+  "1": 56,
+  "2": 35
  },
  "by_route": {
   "wd": 2,
   "wp": 1,
   "place": 4,
-  "link-out": 53,
-  "src": 22,
+  "link-out": 63,
+  "src": 23,
   "cal": 1,
   "oa": 1,
   "doi": 1
  },
- "era_outline_bytes": 6747,
+ "era_outline_bytes": 6840,
  "era_outline_band": "green",
  "problems": [],
  "warnings": [],
@@ -647,7 +723,7 @@ python hw.py keys contact --set you@example.com
 {
  "ok": true,
  "contact": "you@example.com",
- "user_agent": "historywright/0.2.0 (https://github.com/m4bwav/historywright; you@example.com)"
+ "user_agent": "historywright/0.4.0 (https://github.com/m4bwav/historywright; you@example.com)"
 }
 ```
 

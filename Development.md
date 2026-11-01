@@ -6,7 +6,7 @@ How the repository is laid out, how to test a change, and how a release is made.
 |---|---|
 | `skills/historywright/` | the hub's SKILL.md, `references/` (method, answer format, dates, the command list) and `scripts/` |
 | `skills/historywright/scripts/` | `hw.py`, the only entry point, and its modules `hw_net.py` (fetching, pace, fixtures), `hw_dates.py` (calendars), `hw_sources.py` (Wikidata, Wikipedia, gazetteers, the registry), `hw_check.py` (verification and packs) |
-| `skills/historywright-sources/references/` | `registry.json` (85 sources), `eras.md` (the era outline), `recipes.md` |
+| `skills/historywright-sources/references/` | `registry.json` (96 sources), `eras.md` (the era outline), `recipes.md` |
 | `skills/historywright-pack/references/contract.md` | the [research pack](The-Research-Pack) contract |
 | `tests/` | `check_skills.py`, `test_hw.py`, `fixtures/` (recorded HTTP answers and the two test packs) |
 | `scripts/budget.py` | the size budget |
@@ -25,7 +25,7 @@ python scripts/budget.py
 ```
 
 - `check_skills.py`: the plugin manifest, each skill's frontmatter, a description of at most 700 characters and a body of at most 200 lines, relative links in every markdown file, LF line endings, the evergreen companion files and `hw.py lint`. It fails on any key-like string of 40 or more characters outside `tests/fixtures/`, on a home-folder path, and on an AI credit line. It skips `evals/cases/results/`, which holds local eval output and is git-ignored.
-- `test_hw.py`: 46 tests at 0.2.0 (34 at 0.1.0), offline. HTTP answers come from `tests/fixtures/http/index.json` through `HW_FIXTURES`, and the home folder is a temporary one.
+- `test_hw.py`: 58 tests at 0.4.0 (53 at 0.3.0, 46 at 0.2.0, 34 at 0.1.0), offline. HTTP answers come from `tests/fixtures/http/index.json` through `HW_FIXTURES`, and the home folder is a temporary one.
 - `budget.py`: install size, era outline size and the description tokens every session pays, each with a green, yellow or red band.
 
 ## Recording fixtures
@@ -48,7 +48,7 @@ HW_RECORD=tests/fixtures/new python skills/historywright/scripts/hw.py wd claims
 
 ## Releases
 
-Two releases so far, 0.1.0 and 0.2.0, both on 2026-10-18 ([Versions and upgrading](Versions-and-Upgrading)). When a packaged file changes, the version in `plugin.json` and the release notes in CHANGELOG.md move together. Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml`, which:
+Four releases so far: 0.1.0 and 0.2.0 on 2026-10-18, 0.3.0 on 2026-10-24, 0.4.0 on 2026-11-01 ([Versions and upgrading](Versions-and-Upgrading)). When a packaged file changes, the version in `plugin.json` and the release notes in CHANGELOG.md move together. Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml`, which:
 
 1. fails unless the tag matches the version in `plugin.json`;
 2. runs `check_skills.py` and `budget.py`;

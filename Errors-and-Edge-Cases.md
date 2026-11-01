@@ -1,4 +1,4 @@
-Every error and odd answer a run of 0.2.0 (commit f890f1c) showed on 2026-10-18, with its exact output.
+Every error and odd answer a run of 0.4.0 (commit d0ba8f6) showed on 2026-11-01, with its exact output.
 
 ## Exit codes
 

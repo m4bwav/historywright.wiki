@@ -41,6 +41,30 @@ python hw.py pack init legionary --question "What did a legionary in Gaul wear a
 
 `--commercial` marks a pack for commercial work, which keeps non-commercial images out of it.
 
+For a machine, or a building with machinery, add `--mechanism`. The manifest then sets `historywright.mechanism: true`, and anachronism.md gets a section "Mechanism: what drives what, and where it must sit" with a "Water path" subsection for water-powered machines. It lists the dam or weir, head race, gate, where the water meets the wheel, turning direction and tail race, each a `<fill: ...>` placeholder. `validate-pack` fails until every placeholder is filled from the sources, or the water path is deleted for a machine that water does not drive. A fresh pack fails on every unedited template, which is the point:
+
+```sh
+python hw.py pack init sawmill --question "How did a water-powered sash sawmill work about 1800?" --period "1800" --mechanism
+python hw.py validate-pack sawmill
+```
+
+```text
+{
+ "ok": false,
+ "pack": "sawmill",
+ "problems": [
+  "manifest.json historywright.completeness missing: list each part present or empty with a reason",
+  "answer.md still holds the template placeholder <answer with inline citations [s1]>, <high|medium|low>, <what is uncertain and why>: write the answer",
+  "sources.json needs a non-empty 'sources' list",
+  "anachronism.md has 6 empty items (the template's '- ' lines): fill them or delete them",
+  "anachronism.md still holds 10 template placeholders (<fill: ...>...): replace each with what the sources say, cited, or delete the water path if the machine is not water-powered"
+ ],
+ "warnings": []
+}
+```
+
+A filled example, the 1790-1840 sawmill pack's water path cited to Evans 1795, HABS and Fairbairn 1864, is in [mechanism-example.md](https://github.com/m4bwav/historywright/blob/main/skills/historywright-pack/references/mechanism-example.md).
+
 ## Reference images
 
 `pack add-ref` downloads an image, hashes it and records it in `refs/index.json` and the manifest. It takes `--image` (the file's URL), `--page` (the record page), `--title`, `--licence`, `--object-date`, `--place`, `--accession` and `--institution`. The rules `validate-pack` enforces:
