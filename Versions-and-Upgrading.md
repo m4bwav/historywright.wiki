@@ -2,17 +2,22 @@
 
 | Version | Date | Commit | Get it |
 |---|---|---|---|
+| 0.5.1 | 2026-11-01 | 1c55b31 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.5.1): `historywright-0.5.1.zip`, same contents |
 | 0.5.0 | 2026-11-01 | 3239fbf | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.5.0): `historywright-0.5.0.zip`, same contents |
 | 0.4.0 | 2026-11-01 | d0ba8f6 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.4.0): `historywright-0.4.0.zip`, same contents |
 | 0.3.0 | 2026-10-24 | 5c39462 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.3.0): `historywright-0.3.0.zip`, same contents |
 | 0.2.0 | 2026-10-18 | f890f1c | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.2.0): `historywright-0.2.0.zip`, same contents |
 | 0.1.0 | 2026-10-18 | 6d06bb0 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.1.0): `historywright-0.1.0.zip` holds `skills/`, the README, LICENSE and SECURITY.md |
 
-The pages of this wiki were run against 0.5.0. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
+The pages of this wiki were run against 0.5.1. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
 
 ## On main, not yet released
 
-Nothing yet: main is at 0.5.0.
+Nothing yet: main is at 0.5.1.
+
+## 0.5.1
+
+On 2026-11-01 (CHANGELOG C-20261101-9 and -10): an Internet Archive `stream/ITEM/FILE.txt` URL serves a viewer page, so `verify quote` and `fetch` now read `download/ITEM/FILE.txt` in its place and say so in `source_text`; `verify sources` accepts either URL in the fetch log. Nothing else changed.
 
 ## 0.5.0
 

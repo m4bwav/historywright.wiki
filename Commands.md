@@ -1,4 +1,4 @@
-Every `hw.py` command, with output from 0.5.0 (commit 3239fbf) run on 2026-11-01 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
+Every `hw.py` command, with output from 0.5.1 (commit 1c55b31) run on 2026-11-01 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
 
 The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS, OpenAlex, Crossref, the Wayback Machine), read with no keys and no contact address. Your answers will differ where those sources have been edited since.
 
@@ -723,7 +723,7 @@ python hw.py keys contact --set you@example.com
 {
  "ok": true,
  "contact": "you@example.com",
- "user_agent": "historywright/0.5.0 (https://github.com/m4bwav/historywright; you@example.com)"
+ "user_agent": "historywright/0.5.1 (https://github.com/m4bwav/historywright; you@example.com)"
 }
 ```
 

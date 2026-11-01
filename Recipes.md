@@ -1,4 +1,4 @@
-Real tasks, each run as shown on 2026-11-01 against 0.5.0 (commit 3239fbf). With the skills installed, an agent runs these steps itself when you ask in plain words; the commands are here for checking its work, or for using `hw.py` without an agent.
+Real tasks, each run as shown on 2026-11-01 against 0.5.1 (commit 1c55b31). With the skills installed, an agent runs these steps itself when you ask in plain words; the commands are here for checking its work, or for using `hw.py` without an agent.
 
 ## Check a date in an old English letter
 

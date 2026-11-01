@@ -17,6 +17,7 @@ An invented page on a real site:
 python hw.py verify url "https://en.wikipedia.org/wiki/Julius_Caesar" "https://en.wikipedia.org/wiki/The_Fourth_Gallic_Diary_of_Caesar"
 ```
 
+<!-- outputs: skip (the Wayback Machine answered 429 in the 0.5.1 run on 2026-11-01; this output is from the 0.5.0 run that day) -->
 ```text
 {
  "ok": false,
@@ -59,7 +60,7 @@ python hw.py verify quote --url "https://penelope.uchicago.edu/Thayer/E/Roman/Te
 
 The page is stored under the home folder, so a later `verify sources` or a research pack reads the same text. `--refetch` fetches it again.
 
-Since 0.5.0, when the normalised match fails, every s inside a word is read as f, in the quote and on the page, and the match is tried again. Books printed before about 1800 use the long s, which OCR reads as f: the Internet Archive's text of Oliver Evans's *Young Mill-wright and Miller's Guide* (1795) has "a fufficient guide to fave thoufands". Give the item's `download` text URL; the `stream` page of the same text did not match in a check on 2026-11-01.
+Since 0.5.0, when the normalised match fails, every s inside a word is read as f, in the quote and on the page, and the match is tried again. Books printed before about 1800 use the long s, which OCR reads as f: the Internet Archive's text of Oliver Evans's *Young Mill-wright and Miller's Guide* (1795) has "a fufficient guide to fave thoufands". The `stream` URL of the same text serves a viewer page; since 0.5.1 `verify quote` and `fetch` read the `download` URL in its place and say so in `source_text`.
 
 ```sh
 python hw.py verify quote --url "https://archive.org/download/youngmillwrightm00evan/youngmillwrightm00evan_djvu.txt" --quote "a sufficient guide to save thousands"
