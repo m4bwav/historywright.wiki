@@ -17,7 +17,6 @@ An invented page on a real site:
 python hw.py verify url "https://en.wikipedia.org/wiki/Julius_Caesar" "https://en.wikipedia.org/wiki/The_Fourth_Gallic_Diary_of_Caesar"
 ```
 
-<!-- outputs: skip (the Wayback Machine answered 429 in the 0.5.1 run on 2026-11-01; this output is from the 0.5.0 run that day) -->
 ```text
 {
  "ok": false,
@@ -37,7 +36,7 @@ python hw.py verify url "https://en.wikipedia.org/wiki/Julius_Caesar" "https://e
 }
 ```
 
-The second page answered 404 and the Wayback Machine has no copy of it, so the label is `likely_hallucinated`, and the command exits 1 because one URL failed. Had the Wayback Machine answered 429 (too many requests), the label would be `unknown`: a rate limit is never read as absence. In the first wiki runs it did answer 429, at a pace of one request every half second. Since 0.1.0 hw.py waits 4 seconds between requests to the Internet Archive, and the runs against 0.1.0, 0.2.0, 0.3.0, 0.4.0 and 0.5.0 got an answer.
+The second page answered 404 and the Wayback Machine has no copy of it, so the label is `likely_hallucinated`, and the command exits 1 because one URL failed. Had the Wayback Machine answered 429 (too many requests), the label would be `unknown`: a rate limit is never read as absence. In the first wiki runs it did answer 429, at a pace of one request every half second. Since 0.1.0 hw.py waits 4 seconds between requests to the Internet Archive, and the runs against 0.1.0, 0.2.0, 0.3.0, 0.4.0 and 0.5.0 got an answer, and so did 0.5.1 when run again later that day.
 
 ## Quotes: is it a span of the page?
 
