@@ -1,4 +1,4 @@
-Real tasks, each run as shown on 2026-11-01 against 0.5.1 (commit 1c55b31). With the skills installed, an agent runs these steps itself when you ask in plain words; the commands are here for checking its work, or for using `hw.py` without an agent.
+Real tasks, each run as shown on 2026-11-02 against 0.6.0 (commit 1288691). With the skills installed, an agent runs these steps itself when you ask in plain words; the commands are here for checking its work, or for using `hw.py` without an agent.
 
 ## Check a date in an old English letter
 
@@ -67,7 +67,6 @@ The page must hold the words, exactly or after evening out case, quote marks, da
 python hw.py verify quote --url "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Julius*.html" --quote "He died in the fifty-sixth year of his age"
 ```
 
-<!-- outputs: skip (LacusCurtius refused every connection on 2026-11-01; this output is from the 0.2.0 run on 2026-10-18) -->
 ```text
 {
  "found": true,

@@ -28,7 +28,7 @@ for s in historywright/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 
 Use the skills folder your agent reads (`~/.claude/skills`, `~/.agents/skills`, `~/.copilot/skills` or `.cursor/skills`). The plugin install, the plain-skills install and the release zip install were not run for this wiki; the author's copy is installed from a local marketplace.
 
-Both routes install main, which can be ahead of the last release. For exactly 0.5.1, download `historywright-0.5.1.zip` from the [release](https://github.com/m4bwav/historywright/releases/tag/v0.5.1), unzip it and link the folders under `skills/` the same way ([Versions and upgrading](Versions-and-Upgrading)).
+Both routes install main, which can be ahead of the last release. For exactly 0.6.0, download `historywright-0.6.0.zip` from the [release](https://github.com/m4bwav/historywright/releases/tag/v0.6.0), unzip it and link the folders under `skills/` the same way ([Versions and upgrading](Versions-and-Upgrading)).
 
 ## First run
 
@@ -39,7 +39,7 @@ python hw.py --version
 ```
 
 ```text
-0.5.1
+0.6.0
 ```
 
 `doctor` says what works on this machine. A fresh install has no contact address, no keys and no East Asian calendar table yet:
@@ -51,7 +51,7 @@ python hw.py doctor
 ```text
 {
  "ok": true,
- "version": "0.5.1",
+ "version": "0.6.0",
  "checks": {
   "python": "<python>",
   "python_ok": true,
@@ -72,7 +72,7 @@ python hw.py doctor
   "era_outline": true,
   "dila_table": false,
   "cache_entries": 0,
-  "user_agent": "historywright/0.5.1 (https://github.com/m4bwav/historywright)",
+  "user_agent": "historywright/0.6.0 (https://github.com/m4bwav/historywright)",
   "pdftotext": false,
   "cwd_in_skill_folder": false
  },
@@ -111,6 +111,10 @@ python hw.py keys status --offline
    "set": false,
    "token": null
   },
+  "dpla": {
+   "set": false,
+   "key": null
+  },
   "smithsonian": {
    "set": false
   },
@@ -126,6 +130,7 @@ python hw.py keys status --offline
 - **OpenAlex** (scholarship): a ten times bigger daily budget and pages past the first. `keys openalex --email ADDRESS` shows what it will send; `--yes` requests the key, and OpenAlex emails an activation link that is valid for seven days.
 - **World Historical Gazetteer** (places worldwide): `keys whg` opens the sign-in page (`--no-browser` prints it instead). WHG signs in only through ORCID, which is free and open to anyone. Generate a token on your WHG profile page, then `keys whg --token TOKEN`.
 - **Smithsonian** (api.data.gov) and **Europeana**: optional, for their collection searches.
+- **DPLA** (Digital Public Library of America): optional, for `hw.py src dpla`. `curl -X POST https://api.dp.la/v2/api_key/YOUR_EMAIL` emails a key; save it as `keys.dpla` in the config (`{"api_key": "..."}`) or set `DPLA_API_KEY`. `keys status` checks it live.
 
 Paid and gated sources (the ctext.org API, JSTOR, the Oxford Classical Dictionary and the like) are never queried: the registry names them as places to look.
 

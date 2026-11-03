@@ -2,6 +2,7 @@
 
 | Version | Date | Commit | Get it |
 |---|---|---|---|
+| 0.6.0 | 2026-11-02 | 1288691 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.6.0): `historywright-0.6.0.zip`, same contents |
 | 0.5.1 | 2026-11-01 | 1c55b31 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.5.1): `historywright-0.5.1.zip`, same contents |
 | 0.5.0 | 2026-11-01 | 3239fbf | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.5.0): `historywright-0.5.0.zip`, same contents |
 | 0.4.0 | 2026-11-01 | d0ba8f6 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.4.0): `historywright-0.4.0.zip`, same contents |
@@ -9,11 +10,15 @@
 | 0.2.0 | 2026-10-18 | f890f1c | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.2.0): `historywright-0.2.0.zip`, same contents |
 | 0.1.0 | 2026-10-18 | 6d06bb0 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.1.0): `historywright-0.1.0.zip` holds `skills/`, the README, LICENSE and SECURITY.md |
 
-The pages of this wiki were run against 0.5.1. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
+The pages of this wiki were run against 0.6.0. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
 
 ## On main, not yet released
 
-Nothing yet: main is at 0.5.1.
+Nothing yet: main is at 0.6.0.
+
+## 0.6.0
+
+On 2026-11-02 (CHANGELOG C-20261102-1 and -2): `hw.py src dpla QUERY` searches the Digital Public Library of America with a free key (`DPLA_API_KEY` or `keys.dpla`), returning title, date, creator, type, holder, rights category, the holder's page and the DPLA record link ([Commands](Commands)). `keys status` checks the DPLA key live, and a key saved in the config as a bare string is read too (it crashed `get_key` before). Nothing else changed.
 
 ## 0.5.1
 

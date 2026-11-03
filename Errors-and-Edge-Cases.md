@@ -1,4 +1,4 @@
-Every error and odd answer a run of 0.5.1 (commit 1c55b31) showed on 2026-11-01, with its exact output.
+Every error and odd answer a run of 0.6.0 (commit 1288691) showed on 2026-11-02, with its exact output.
 
 ## Exit codes
 

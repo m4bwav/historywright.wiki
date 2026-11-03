@@ -1,4 +1,4 @@
-Every `hw.py` command, with output from 0.5.1 (commit 1c55b31) run on 2026-11-01 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
+Every `hw.py` command, with output from 0.6.0 (commit 1288691) run on 2026-11-02 on Ubuntu (WSL) and Windows 11 with Python 3.14; the two runs printed the same answers, apart from path separators. `hw.py` is `skills/historywright/scripts/hw.py`; the commands below are written `python hw.py` for short. Each prints one JSON object and exits 0, or prints `{"ok": false, "error": ...}` and exits 1 ([Errors and edge cases](Errors-and-Edge-Cases) has the exceptions).
 
 The outputs come from live public sources (Wikidata, Wikipedia, Pleiades, CHGIS, OpenAlex, Crossref, the Wayback Machine), read with no keys and no contact address. Your answers will differ where those sources have been edited since.
 
@@ -560,9 +560,9 @@ python hw.py src loc-habs "sawmill" --limit 2
    "call_number": "HABS VA,79-SPER.V,2-",
    "contents": "Photo(s): 3",
    "location": [
+    "rappahannock county",
     "sperryville",
-    "virginia",
-    "rappahannock county"
+    "virginia"
    ],
    "image": "https://tile.loc.gov/storage-services/service/pnp/habshaer/va/va0800/va0880/photos/305482pv.jpg#h=1024&w=743"
   }
@@ -570,6 +570,54 @@ python hw.py src loc-habs "sawmill" --limit 2
  "mirror_warning": null
 }
 ```
+
+The Digital Public Library of America has its own source, `dpla`, for records from US libraries, archives and museums. It needs a free key ([Getting started](Getting-Started#keys)); without one it fails with the key's name. Each record carries the holder, the rights category, the holder's page and the DPLA record link. Run by hand from 0.6.0 with a key on 2026-11-02, not by the page verifier, which runs without keys; the key is masked in `url`:
+
+```sh
+python hw.py src dpla "sawmill" --limit 2
+```
+
+<!-- outputs: skip (keyed, run by hand 2026-11-02) -->
+```text
+{
+ "ok": true,
+ "source": "dpla",
+ "name": "Digital Public Library of America",
+ "tier": 2,
+ "licence": "metadata CC0; objects per item (rightsCategory, rights)",
+ "url": "https://api.dp.la/v2/items?q=sawmill&page_size=10&api_key=***",
+ "count": 2,
+ "results": [
+  {
+   "title": "Sawmill, Durango Sawmill",
+   "date": "December 1947, December 1947",
+   "id": "d2d8cf467cda2106636dd9fffe262885",
+   "url": "https://5008.sydneyplus.com/HistoryColorado_ArgusNet_Final/Portal/Portal.aspx?component=AAFG&record=B1359BA2-D963-4A8A-922A-6526BB486581",
+   "creator": null,
+   "type": "physical object",
+   "holder": "History Colorado",
+   "rights": "Unspecified Rights Status",
+   "image": "http://5008.sydneyplus.com/HistoryColorado_ArgusNet_Final/ViewImage.aspx?template=Image&field=DerivedIma&hash=AB60CC6BEEE2BF7BA64E2BC186F34EB2",
+   "link": "https://dp.la/item/d2d8cf467cda2106636dd9fffe262885"
+  },
+  {
+   "title": "Sawmill",
+   "date": null,
+   "id": "a4e942707c541489dc4e3f209c19017d",
+   "url": "https://www.kchistory.org/documents/detail/7282",
+   "creator": null,
+   "type": null,
+   "holder": "Kansas City Public Library",
+   "rights": "Unspecified Rights Status",
+   "image": "https://images.quartexcollections.com/kchistory/thumbnails/preview/f9373794-b0c9-41a9-b586-9a3e2baf52eb",
+   "link": "https://dp.la/item/a4e942707c541489dc4e3f209c19017d"
+  }
+ ],
+ "mirror_warning": null
+}
+```
+
+"Unspecified Rights Status" means the holder stated none: check the holder's page before reusing an image.
 
 ## Reading a page without a quote
 
@@ -681,8 +729,8 @@ python hw.py lint
   "wd": 2,
   "wp": 1,
   "place": 4,
-  "link-out": 63,
-  "src": 23,
+  "link-out": 62,
+  "src": 24,
   "cal": 1,
   "oa": 1,
   "doi": 1
@@ -690,7 +738,9 @@ python hw.py lint
  "era_outline_bytes": 7254,
  "era_outline_band": "green",
  "problems": [],
- "warnings": [],
+ "warnings": [
+  "dpla: no probe, so endpoint moves go unnoticed"
+ ],
  "ids": null
 }
 ```
@@ -723,7 +773,7 @@ python hw.py keys contact --set you@example.com
 {
  "ok": true,
  "contact": "you@example.com",
- "user_agent": "historywright/0.5.1 (https://github.com/m4bwav/historywright; you@example.com)"
+ "user_agent": "historywright/0.6.0 (https://github.com/m4bwav/historywright; you@example.com)"
 }
 ```
 
