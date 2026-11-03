@@ -2,6 +2,7 @@
 
 | Version | Date | Commit | Get it |
 |---|---|---|---|
+| 0.6.1 | 2026-11-02 | 078613e | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.6.1): `historywright-0.6.1.zip`, same contents |
 | 0.6.0 | 2026-11-02 | 1288691 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.6.0): `historywright-0.6.0.zip`, same contents |
 | 0.5.1 | 2026-11-01 | 1c55b31 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.5.1): `historywright-0.5.1.zip`, same contents |
 | 0.5.0 | 2026-11-01 | 3239fbf | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.5.0): `historywright-0.5.0.zip`, same contents |
@@ -10,11 +11,15 @@
 | 0.2.0 | 2026-10-18 | f890f1c | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.2.0): `historywright-0.2.0.zip`, same contents |
 | 0.1.0 | 2026-10-18 | 6d06bb0 | [GitHub release](https://github.com/m4bwav/historywright/releases/tag/v0.1.0): `historywright-0.1.0.zip` holds `skills/`, the README, LICENSE and SECURITY.md |
 
-The pages of this wiki were run against 0.6.0. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
+The pages of this wiki were run against 0.6.1. There is no package registry. The plugin marketplace and a `git clone` install main, which can be ahead of the last release ([Getting started](Getting-Started#install)).
 
 ## On main, not yet released
 
-Nothing yet: main is at 0.6.0.
+Nothing yet: main is at 0.6.1.
+
+## 0.6.1
+
+On 2026-11-02 (CHANGELOG C-20261102-3 and -4): DPLA has a probe, so `hw.py probe` checks its endpoint (skipped without a key) and `hw.py lint` no longer warns `dpla: no probe`. Nothing else changed.
 
 ## 0.6.0
 

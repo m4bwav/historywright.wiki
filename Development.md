@@ -25,7 +25,7 @@ python scripts/budget.py
 ```
 
 - `check_skills.py`: the plugin manifest, each skill's frontmatter, a description of at most 700 characters and a body of at most 200 lines, relative links in every markdown file, LF line endings, the evergreen companion files and `hw.py lint`. It fails on any key-like string of 40 or more characters outside `tests/fixtures/`, on a home-folder path, and on an AI credit line. It skips `evals/cases/results/`, which holds local eval output and is git-ignored.
-- `test_hw.py`: 63 tests at 0.6.0 (62 at 0.5.1, 61 at 0.5.0, 58 at 0.4.0, 53 at 0.3.0, 46 at 0.2.0, 34 at 0.1.0), offline. HTTP answers come from `tests/fixtures/http/index.json` through `HW_FIXTURES`, and the home folder is a temporary one.
+- `test_hw.py`: 64 tests at 0.6.1 (63 at 0.6.0, 62 at 0.5.1, 61 at 0.5.0, 58 at 0.4.0, 53 at 0.3.0, 46 at 0.2.0, 34 at 0.1.0), offline. HTTP answers come from `tests/fixtures/http/index.json` through `HW_FIXTURES`, and the home folder is a temporary one.
 - `budget.py`: install size, era outline size and the description tokens every session pays, each with a green, yellow or red band.
 
 ## Recording fixtures
@@ -48,7 +48,7 @@ HW_RECORD=tests/fixtures/new python skills/historywright/scripts/hw.py wd claims
 
 ## Releases
 
-Seven releases so far: 0.1.0 and 0.2.0 on 2026-10-18, 0.3.0 on 2026-10-24, 0.4.0, 0.5.0 and 0.5.1 on 2026-11-01, 0.6.0 on 2026-11-02 ([Versions and upgrading](Versions-and-Upgrading)). When a packaged file changes, the version in `plugin.json` and the release notes in CHANGELOG.md move together. Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml`, which:
+Eight releases so far: 0.1.0 and 0.2.0 on 2026-10-18, 0.3.0 on 2026-10-24, 0.4.0, 0.5.0 and 0.5.1 on 2026-11-01, 0.6.0 and 0.6.1 on 2026-11-02 ([Versions and upgrading](Versions-and-Upgrading)). When a packaged file changes, the version in `plugin.json` and the release notes in CHANGELOG.md move together. Pushing a tag `vX.Y.Z` runs `.github/workflows/release.yml`, which:
 
 1. fails unless the tag matches the version in `plugin.json`;
 2. runs `check_skills.py` and `budget.py`;
