@@ -40,3 +40,7 @@ Asked "When was Julius Caesar born?", the agent reads all four of Wikidata's sta
 - [Development](Development): layout, checks, fixtures, evals, releases.
 
 Elsewhere: the [README](https://github.com/m4bwav/historywright#readme), the [CHANGELOG](https://github.com/m4bwav/historywright/blob/main/CHANGELOG.md) and the [issues](https://github.com/m4bwav/historywright/issues). This wiki describes 0.6.1, released on 2026-11-02 ([Versions and upgrading](Versions-and-Upgrading)).
+
+## Works with
+
+How historywright fits with other plugins, and why each pair is worth installing together: [Works with](Works-with).
