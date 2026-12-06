@@ -3,6 +3,8 @@
 Using it
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Troubleshooting](Troubleshooting)
 - [The skills](The-Skills)
 - [Commands](Commands)
 - [How dates are computed](How-Dates-Are-Computed)
