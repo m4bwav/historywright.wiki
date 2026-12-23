@@ -30,6 +30,7 @@ Asked "When was Julius Caesar born?", the agent reads all four of Wikidata's sta
 - [Getting started](Getting-Started): install the plugin or the skills, the first `hw.py` commands, the optional keys.
 - [The skills](The-Skills): what each of the three skills owns, the hub's eight steps, the answer format, what the evals measured.
 - [Commands](Commands): every `hw.py` command and option, with real output.
+- [Command list](Command-List): every command of `hw.py` 0.8.3 with its options, from the tool's own help.
 - [How dates are computed](How-Dates-Are-Computed): Julian Day Numbers, no year 0, Old Style, AUC and AH years, Chinese and Japanese eras.
 - [How claims are checked](How-Claims-Are-Checked): URL labels, quote spans, blended references, independent sources, Wikidata's hidden statements.
 - [The research pack](The-Research-Pack): the folder 3D, film and image tools build from, and how it is validated.

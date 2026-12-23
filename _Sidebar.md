@@ -7,6 +7,7 @@ Using it
 - [Troubleshooting](Troubleshooting)
 - [The skills](The-Skills)
 - [Commands](Commands)
+- [Command list](Command-List)
 - [How dates are computed](How-Dates-Are-Computed)
 - [How claims are checked](How-Claims-Are-Checked)
 - [The research pack](The-Research-Pack)

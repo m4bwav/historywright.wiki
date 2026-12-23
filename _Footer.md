@@ -1,1 +1,1 @@
-This wiki describes historywright 0.6.1 (released 2026-11-02, commit 078613e) and was last updated on 2026-11-02. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/historywright/issues).
+This wiki describes historywright 0.6.1 (released 2026-11-02, commit 078613e) and was last updated on 2026-11-02. The plugin is MIT licensed. Report problems in the [issues](https://github.com/m4bwav/historywright/issues). The [command list](Command-List) is from 0.8.3.
